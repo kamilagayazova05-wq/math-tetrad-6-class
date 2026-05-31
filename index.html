@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Математика 6 класс: Полная Тетрадь</title>
+    <style>
+        :root { --c-red: #FF6B6B; --c-yellow: #FFE66D; --c-blue: #4ECDC4; --c-purple: #764ba2; --c-green: #2ecc71; --shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Comic Sans MS', 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(-45deg, #FF6B6B, #FFE66D, #4ECDC4, #764ba2); background-size: 400% 400%; animation: gradientBG 15s ease infinite; min-height: 100vh; padding: 20px; display: flex; justify-content: center; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        /* === ОБЛОЖКА === */
+        #cover-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: coverGradient 8s ease infinite;
+            z-index: 2000; display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            overflow-y: auto; padding: 20px;
+        }
+        @keyframes coverGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        #cover-screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
+        
+        .cover-bg-icons span {
+            position: absolute; font-size: 5rem; color: rgba(255,255,255,0.15); font-weight: bold; user-select: none;
+            animation: floatIcon 7s ease-in-out infinite;
+        }
+        @keyframes floatIcon { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(15deg); } }
+        
+        .cover-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px; border-radius: 30px; text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4); max-width: 90%; width: 500px;
+            position: relative; z-index: 10; border: 4px solid white;
+        }
+        .cover-emoji-top { font-size: 3rem; margin-bottom: 10px; letter-spacing: 10px; }
+        .cover-title { font-size: 2.2rem; color: #2c3e50; margin: 15px 0; line-height: 1.3; font-weight: 900; text-transform: uppercase; }
+        .cover-subtitle { color: #7f8c8d; font-size: 1.1rem; margin-bottom: 25px; font-style: italic; }
+        
+        .student-form { margin: 20px 0; text-align: left; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; color: #34495e; margin-bottom: 5px; font-size: 0.9rem; }
+        .form-group input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; background: #fff; transition: border 0.3s; }
+        .form-group input:focus { border-color: #00b09b; outline: none; }
+        
+        .cover-btn {
+            background: linear-gradient(45deg, #00b09b, #96c93d); color: white; border: none;
+            padding: 15px 50px; font-size: 1.4rem; font-weight: bold; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 10px 25px rgba(0,176,155,0.4); transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .cover-btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 15px 35px rgba(0,176,155,0.6); }
+
+        /* === ОСНОВНОЕ ПРИЛОЖЕНИЕ === */
+        .app-wrapper { width: 100%; max-width: 650px; background: rgba(255, 255, 255, 0.95); border-radius: 30px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; height: 90vh; border: 5px solid white; position: relative; }
+        header { background: white; padding: 15px 20px; text-align: center; border-bottom: 3px dashed var(--c-blue); }
+        h1 { color: var(--c-red); font-size: 26px; text-shadow: 2px 2px 0px var(--c-yellow); margin-bottom: 2px; }
+        .subtitle { color: #666; font-size: 14px; }
+        .toc-screen { padding: 30px 20px; overflow-y: auto; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+        .toc-title { text-align: center; font-size: 32px; color: var(--c-purple); margin-bottom: 30px; text-shadow: 2px 2px 0px var(--c-yellow); animation: bounceIn 1s ease; }
+        @keyframes bounceIn { 0% { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+        .toc-list { display: flex; flex-direction: column; gap: 15px; }
+        .toc-item { background: white; border: 3px solid var(--c-blue); border-radius: 15px; padding: 20px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .toc-item:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 8px 25px rgba(0,0,0,0.2); border-color: var(--c-red); background: #fff5f5; }
+        .toc-number { background: linear-gradient(45deg, var(--c-red), var(--c-purple)); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; flex-shrink: 0; }
+        .toc-text { font-size: 18px; font-weight: bold; color: #333; }
+        .toc-icon { font-size: 30px; margin-left: auto; }
+        .start-btn { background: linear-gradient(45deg, var(--c-green), var(--c-blue)); color: white; border: none; padding: 20px 50px; font-size: 22px; font-weight: bold; border-radius: 30px; cursor: pointer; margin: 30px auto; display: block; box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4); transition: all 0.3s; }
+        .start-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 30px rgba(46, 204, 113, 0.6); }
+        nav { background: #f0f4ff; padding: 8px; display: none; overflow-x: auto; gap: 8px; border-bottom: 2px solid #e0e0e0; }
+        .nav-btn { background: white; border: 2px solid var(--c-blue); color: var(--c-purple); padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; transition: all 0.3s; white-space: nowrap; }
+        .nav-btn:hover { transform: translateY(-2px); background: var(--c-yellow); border-color: var(--c-red); }
+        .nav-btn.active { background: var(--c-red); color: white; border-color: var(--c-red); box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3); }
+        main { flex: 1; overflow-y: auto; padding: 20px; background-color: #fff; display: none; }
+        .module-section { display: none; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .module-section.active { display: block; }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .module-title { text-align: center; color: var(--c-purple); font-size: 22px; margin-bottom: 20px; background: var(--c-yellow); display: inline-block; padding: 8px 25px; border-radius: 50px; box-shadow: 4px 4px 0px var(--c-red); position: relative; left: 50%; transform: translateX(-50%); }
+        .theory-box { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border: 3px solid var(--c-green); border-radius: 20px; padding: 20px; margin-bottom: 25px; text-align: center; box-shadow: 0 5px 15px rgba(46, 204, 113, 0.2); }
+        .theory-box h3 { color: var(--c-green); font-size: 18px; margin-bottom: 15px; }
+        .theory-formula { background: white; border: 2px dashed var(--c-green); border-radius: 15px; padding: 15px; font-size: 15px; color: #333; font-weight: bold; line-height: 1.6; white-space: pre-line; }
+        .theory-example { margin-top: 15px; font-size: 14px; color: #555; background: white; padding: 15px; border-radius: 10px; line-height: 1.8; text-align: left; }
+        .mixed-num { display: inline-flex; align-items: center; font-size: 1.1em; vertical-align: middle; margin: 0 4px; }
+        .mixed-whole { font-size: 1.1em; margin-right: 4px; }
+        .mixed-fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.85em; line-height: 0.9; }
+        .mixed-numerator { border-bottom: 2px solid #333; padding-bottom: 1px; margin-bottom: 1px; }
+        .mixed-denominator { padding-top: 1px; }
+        .task-card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-left: 6px solid var(--c-blue); transition: transform 0.3s; }
+        .task-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-left-color: var(--c-red); }
+        .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .task-type-badge { background: var(--c-purple); color: white; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: bold; text-transform: uppercase; display: none; }
+        .task-text { font-size: 16px; color: #333; margin-bottom: 12px; line-height: 1.6; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 10px; font-size: 16px; transition: all 0.3s; background: #f9f9f9; margin-bottom: 5px; }
+        input:focus { outline: none; border-color: var(--c-blue); background: white; box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2); }
+        .action-btn { background: linear-gradient(45deg, var(--c-blue), var(--c-purple)); color: white; border: none; padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: transform 0.2s; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+        .action-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .feedback { margin-top: 8px; font-weight: bold; padding: 8px; border-radius: 8px; display: none; text-align: center; font-size: 14px; }
+        .feedback.success { background: #d4edda; color: #155724; display: block; border: 2px solid #28a745; }
+        .feedback.error { background: #f8d7da; color: #721c24; display: block; border: 2px solid #dc3545; }
+        .radio-group { display: flex; align-items: center; gap: 15px; margin-top: 10px; margin-bottom: 10px; background: #f9f9f9; padding: 8px; border-radius: 10px; }
+        .radio-label { display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: bold; }
+        .dd-area { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .dd-source { flex: 1; background: #f0f4ff; padding: 10px; border-radius: 10px; min-height: 60px; display: flex; flex-wrap: wrap; gap: 8px; border: 2px dashed var(--c-purple); }
+        .dd-targets { flex: 2; display: flex; gap: 10px; }
+        .dd-zone { flex: 1; background: white; border: 2px dashed var(--c-red); border-radius: 10px; padding: 10px; min-height: 80px; text-align: center; transition: background 0.3s; }
+        .dd-zone.drag-over { background: #fff0f0; border-color: var(--c-red); transform: scale(1.02); }
+        .dd-zone h4 { color: var(--c-red); margin-bottom: 5px; pointer-events: none; font-size: 14px; }
+        .draggable { background: var(--c-yellow); color: #333; padding: 6px 12px; border-radius: 8px; cursor: grab; font-weight: bold; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); user-select: none; }
+        .draggable:active { cursor: grabbing; transform: scale(1.1); }
+        .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .match-item { background: white; border: 2px solid var(--c-blue); padding: 10px; border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.2s; font-weight: bold; font-size: 14px; }
+        .match-item:hover { background: #f0f8ff; }
+        .match-item.selected { background: var(--c-yellow); border-color: orange; transform: scale(1.02); }
+        .match-item.matched { background: var(--c-green); color: white; border-color: var(--c-green); opacity: 0.6; pointer-events: none; }
+        .module-nav { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 15px; border-top: 2px dashed #ddd; }
+        .nav-arrow { background: var(--c-purple); color: white; border: none; padding: 8px 15px; border-radius: 15px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        .nav-arrow:disabled { opacity: 0.5; cursor: not-allowed; }
+        .back-to-toc { background: linear-gradient(45deg, #FF6B6B, #FF6B9D); color: white; border: none; padding: 10px 25px; border-radius: 20px; cursor: pointer; font-weight: bold; margin-bottom: 20px; transition: all 0.3s; }
+        .back-to-toc:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4); }
+        
+        /* Кнопка отправки результатов */
+        .submit-report-btn {
+            background: linear-gradient(45deg, #FF6B6B, #FF6B9D);
+            color: white; border: none; padding: 15px 30px; border-radius: 25px;
+            font-size: 16px; font-weight: bold; cursor: pointer; margin: 20px auto;
+            display: block; box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s; width: 90%; text-align: center;
+        }
+        .submit-report-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6); }
+
+        .dice-container { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
+        .dice { width: 80px; height: 80px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 12px; cursor: pointer; transition: transform 0.3s; border: 3px solid #ddd; }
+        .dice:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .dice:active { transform: scale(0.95); }
+        .dice-dot { background: var(--c-red); border-radius: 50%; width: 12px; height: 12px; justify-self: center; align-self: center; opacity: 0; }
+        .dice-dot.visible { opacity: 1; }
+        .dice.rolling { animation: rollDice 0.6s ease; }
+        @keyframes rollDice { 0% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(90deg) scale(1.2); } 50% { transform: rotate(180deg) scale(0.8); } 75% { transform: rotate(270deg) scale(1.1); } 100% { transform: rotate(360deg) scale(1); } }
+        .dice-results { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+        .dice-result { background: var(--c-yellow); padding: 8px 15px; border-radius: 10px; font-weight: bold; font-size: 16px; animation: popIn 0.3s; }
+        .dice-button { background: linear-gradient(45deg, #FF6B6B, #FF6B9D); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: all 0.3s; box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3); }
+        .dice-button:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(255, 107, 107, 0.5); }
+        .dice-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .roll-counter { margin-top: 10px; font-weight: bold; color: var(--c-purple); font-size: 16px; }
+        .choice-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .choice-btn { background: white; border: 2px solid var(--c-blue); padding: 10px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: all 0.2s; text-align: center; }
+        .choice-btn:hover { background: #f0f8ff; transform: scale(1.02); }
+        .choice-btn.correct { background: var(--c-green); color: white; border-color: var(--c-green); }
+        .choice-btn.wrong { background: var(--c-red); color: white; border-color: var(--c-red); }
+    </style>
+</head>
+<body>
+
+<!-- ОБЛОЖКА -->
+<div id="cover-screen">
+    <div class="cover-bg-icons">
+        <span style="top:10%; left:10%; animation-delay:0s;">π</span>
+        <span style="top:20%; right:15%; animation-delay:1s;">√</span>
+        <span style="bottom:15%; left:20%; animation-delay:2s;">∑</span>
+        <span style="bottom:30%; right:10%; animation-delay:3s;">∞</span>
+        <span style="top:50%; left:5%; animation-delay:0.5s;">÷</span>
+        <span style="top:40%; right:25%; animation-delay:1.5s;">×</span>
+        <span style="bottom:10%; right:30%; animation-delay:2.5s;">△</span>
+        <span style="top:15%; left:40%; animation-delay:3.5s;">◯</span>
+    </div>
+    <div class="cover-card">
+        <div class="cover-emoji-top">📐  ✏️ </div>
+        <h1 class="cover-title">РАБОЧАЯ ТЕТРАДЬ<br>ПО МАТЕМАТИКЕ<br><span style="color:#e74c3c; font-size:3.5rem;">6 КЛАСС</span></h1>
+        <p class="cover-subtitle">По учебнику Н.Я. Виленкина</p>
+        
+        <div class="student-form" id="student-form">
+            <div class="form-group">
+                <label for="student-fname">👤 Имя и Фамилия:</label>
+                <input type="text" id="student-fname" placeholder="Иванов Иван" required>
+            </div>
+            <div class="form-group">
+                <label for="student-email">📧 Email учителя (для отправки):</label>
+                <input type="email" id="student-email" placeholder="teacher@school.ru" required>
+            </div>
+        </div>
+
+        <button class="cover-btn" id="start-btn">🚀 Открыть тетрадь</button>
+    </div>
+</div>
+
+<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+<div class="app-wrapper">
+    <header><h1>📐 Математика 6 класс</h1><p class="subtitle">По учебнику Н.Я. Виленкина</p></header>
+    <div class="toc-screen" id="tocScreen">
+        <h2 class="toc-title"> ОГЛАВЛЕНИЕ</h2>
+        <div class="toc-list">
+            <div class="toc-item" onclick="showModule(0)"><div class="toc-number">1</div><div class="toc-text">Среднее арифметическое чисел</div><div class="toc-icon">📊</div></div>
+            <div class="toc-item" onclick="showModule(1)"><div class="toc-number">2</div><div class="toc-text">Проценты</div><div class="toc-icon">💯</div></div>
+            <div class="toc-item" onclick="showModule(2)"><div class="toc-number">3</div><div class="toc-text">Делимость и НОД чисел</div><div class="toc-icon">🔢</div></div>
+            <div class="toc-item" onclick="showModule(3)"><div class="toc-number">4</div><div class="toc-text">Действия со смешанными числами</div><div class="toc-icon">🔢</div></div>
+            <div class="toc-item" onclick="showModule(4)"><div class="toc-number">5</div><div class="toc-text">Отношения и пропорции</div><div class="toc-icon">5️⃣</div></div>
+            <div class="toc-item" onclick="showModule(5)"><div class="toc-number">6</div><div class="toc-text">Действия с рациональными числами</div><div class="toc-icon">➗</div></div>
+            <div class="toc-item" onclick="showModule(6)"><div class="toc-number">7</div><div class="toc-text">Решение уравнений</div><div class="toc-icon">✖️</div></div>
+        </div>
+        <button class="start-btn" onclick="showModule(0)">🚀 Начать обучение</button>
+    </div>
+    <nav id="mainNav"></nav>
+    <main id="contentArea"><button class="back-to-toc" onclick="showTOC()">📋 Вернуться к оглавлению</button></main>
+</div>
+
+<script>
+// Данные ученика
+let studentData = { name: '', email: '' };
+// Хранение результатов: { modIndex: { taskIndex: 'correct'/'incorrect' } }
+let resultsLog = {};
+
+// Переход с обложки
+document.getElementById('start-btn').addEventListener('click', () => {
+    const fname = document.getElementById('student-fname').value.trim();
+    const email = document.getElementById('student-email').value.trim();
+    
+    if (!fname) { alert('Пожалуйста, введите Имя и Фамилию!'); return; }
+    
+    studentData.name = fname;
+    studentData.email = email;
+    
+    const cover = document.getElementById('cover-screen');
+    cover.classList.add('hidden');
+    setTimeout(() => { cover.style.display = 'none'; init(); }, 600);
+});
+
+function shuffle(a){let c=a.length,r;let b=[...a];while(c!=0){r=Math.floor(Math.random()*c);c--;[b[c],b[r]]=[b[r],b[c]];}return b;}
+
+const courseData = [
+    { id:'mod1', title:'1. Среднее арифметическое', hasTheory:true, theoryContent:{title:'📚 Формула среднего арифметического', formula:'Среднее = (сумма чисел) : (количество)', example:'Пример: (10 + 20) : 2 = 15'}, tasks:[
+        {type:'input',desc:'Найди среднее арифметическое чисел: 10 и 20',answer:'15'},
+        {type:'input',desc:'Найди среднее арифметическое чисел: 5, 10 и 15',answer:'10'},
+        {type:'choice',desc:'Как найти среднее арифметическое?',options:[{text:'Сложить и разделить на количество',correct:true},{text:'Перемножить все числа',correct:false}]},
+        {type:'input',desc:'У Маши 3 конфеты, у Даши 7, у Наташи 2. Сколько в среднем?',answer:'4'},
+        {type:'input',desc:'Найди среднее первых пяти натуральных чисел (1, 2, 3, 4, 5)',answer:'3'},
+        {type:'input',desc:'Велосипедист ехал 2 ч со скоростью 10 км/ч и 1 ч со скоростью 13 км/ч. Найди среднюю скорость.',answer:'11'},
+        {type:'input',desc:'Сумма пяти чисел равна 15,5. Чему равно их среднее арифметическое?',answer:'3.1, 3,1'},
+        {type:'input',desc:'Среднее арифметическое четырёх чисел равно 5,5. Найди сумму этих чисел.',answer:'22'},
+        {type:'matching',desc:'Соедини задачу с ответом (случайный порядок):',pairs:[{id:1,left:'Среднее 2, 4, 6, 0',right:'3'},{id:2,left:'Среднее 1,5 и 2,3',right:'1,9'},{id:3,left:'Среднее 20,22 и 18,26',right:'19,24'}]},
+        {type:'input',desc:'Найди среднее арифметическое: 83,4 и 84,5',answer:'83.95, 83,95'},
+        {type:'dragdrop',desc:'Распредели: среднее которых > 5 и < 5',items:['Среднее 4 и 8 = 6','Среднее 2 и 6 = 4','Среднее 10 и 12 = 11','Среднее 1 и 3 = 2'],zones:[{id:'more5',label:'> 5'},{id:'less5',label:'< 5'}]},
+        {type:'input',desc:'Незнайка получил оценки: 5, 3, 4. Найди его среднюю оценку.',answer:'4'},
+        {type:'input',desc:'Вини-Пух съел 18 конфет, Пятачок - 9, Кролик - 3. Сколько в среднем съел каждый?',answer:'10'},
+        {type:'choice',desc:'Первое число равно 7. Среднее двух чисел равно 5,3. Чему равно второе число?',options:[{text:'3,6',correct:true},{text:'4,3',correct:false}]},
+        {type:'input',desc:'Среднее двух чисел 4,9. Одно в 1,8 раза меньше другого. Найди меньшее.',answer:'3.5, 3,5'},
+        {type:'input',desc:'Найди среднее: 2,23; 2,26; 2,34 и 2,07',answer:'2.225, 2,225'},
+        {type:'choice',desc:'Температура за неделю: 4,1; 3,8; 4,1; 4,2; 4,1; 4,0; 3,9. Найди среднюю (до десятых).',options:[{text:'4,0',correct:true},{text:'4,1',correct:false}]},
+        {type:'input',desc:'Оценки ученика: 5, 3, 4, 4, 5, 5, 4, 3, 5, 4. Найди среднюю.',answer:'4.2, 4,2'},
+        {type:'input',desc:'Среднее арифметическое чисел 42,43; 42,39; 42,64 и 42,57 (округли до сотых).',answer:'42.51, 42,51'},
+        {type:'dice',desc:'🎲 Брось кубик 5 раз и найди среднее выпавших очков!'}
+    ]},
+    { id:'mod2', title:'2. Проценты', hasTheory:true, theoryContent:{title:'📚 Что такое процент?', formula:'1% = 1/100 = 0,01', example:'📌 Чтобы перевести число в проценты, умножь на 100.'}, tasks:[
+        {type:'input',desc:'Переведи проценты в число: 1% = ?',answer:'0.01, 0,01'},
+        {type:'input',desc:'Переведи проценты в число: 8% = ?',answer:'0.08, 0,08'},
+        {type:'input',desc:'Переведи десятичную дробь в проценты: 0,56 = ?%',answer:'56'},
+        {type:'input',desc:'Переведи десятичную дробь в проценты: 0,09 = ?%',answer:'9'},
+        {type:'matching',desc:'📊 Соедини обыкновенную дробь с процентами:',pairs:[{id:1,left:'1/2',right:'50%'},{id:2,left:'1/4',right:'25%'},{id:3,left:'3/4',right:'75%'},{id:4,left:'1/5',right:'20%'}]},
+        {type:'input',desc:'🛍️ Футболка стоила 800 руб. Скидка 20%. Сколько она стоит сейчас?',answer:'640'},
+        {type:'input',desc:'Джинсы со скидкой стоят 2400 руб. Это цена после снижения на 20%. Сколько они стоили до скидки?',answer:'3000'},
+        {type:'input',desc:'🍕 Пиццу разделили на 8 кусков. Какой процент составляет 1 кусок?',answer:'12.5, 12,5'},
+        {type:'choice',desc:'Кто съел ровно 25% пиццы (2 куска из 8)?',options:[{text:'Аня (2 куска)',correct:true},{text:'Боря (3 куска)',correct:false}]},
+        {type:'input',desc:'💰 У Васи 2000 руб. Каждый месяц сумма увеличивается на 10%. Сколько станет через 1 месяц?',answer:'2200'},
+        {type:'input',desc:'Сколько станет через 2 месяца? (10% берём уже от новой суммы)',answer:'2420'},
+        {type:'input',desc:'❌ Ученик решил 15% от 80 так: 80 : 15. Это неверно. Напиши правильный ответ.',answer:'12'},
+        {type:'input',desc:'📊 В параллели 100 человек. 6А — 40%, 6Б — 25%. Сколько человек в 6В?',answer:'35'},
+        {type:'choice',desc:'🚗 Товар стоил 1000. Подняли на 20%, потом снизили на 20%. Вернулась ли цена к 1000?',options:[{text:'Нет, стала меньше (960)',correct:true},{text:'Да, вернулась',correct:false}]},
+        {type:'input',desc:'🧠 Число увеличили на 30% и получили 65. Найди исходное число.',answer:'50'},
+        {type:'matching',desc:'🃏 Соедини ситуацию с действием:',pairs:[{id:1,left:'Найти 10%',right:'Умножить на 0,1'},{id:2,left:'Увеличить на 25%',right:'Умножить на 1,25'},{id:3,left:'Найти 50%',right:'Умножить на 0,5'}]},
+        {type:'input',desc:'🍫 Шоколадка из 20 долек. Сколько процентов составляет 1 долька?',answer:'5'},
+        {type:'input',desc:'Ты отломил 5 долек. Какой процент ты съел?',answer:'25'},
+        {type:'input',desc:'Банк А: 12% годовых. Вася положил 100 000. Сколько получит через год?',answer:'112000'},
+        {type:'input',desc:'Банк Б: 5% за первое полугодие и ещё 5% за второе (на новую сумму). Сколько получит Вася?',answer:'110250'}
+    ]},
+    { 
+        id:'mod3', 
+        title:'3. Делимость и НОД чисел', 
+        hasTheory:true, 
+        theoryContent:{
+            title:'📚 Признаки делимости', 
+            formula:'', 
+            example:`
+            <strong>📋 Признаки делимости:</strong><br>
+            • На 2: последняя цифра 0, 2, 4, 6, 8<br>
+            • На 3: сумма цифр делится на 3<br>
+            • На 5: последняя цифра 0 или 5<br>
+            • На 9: сумма цифр делится на 9<br>
+            • На 10: последняя цифра 0
+            `
+        }, 
+        tasks:[
+            {type:'choice-grid',desc:'НОД(15; 30) =',options:[{text:'1',correct:false},{text:'3',correct:false},{text:'5',correct:false},{text:'15',correct:true}]},
+            {type:'choice-grid',desc:'НОД(10; 5) =',options:[{text:'1',correct:false},{text:'2',correct:false},{text:'5',correct:true},{text:'10',correct:false}]},
+            {type:'choice-grid',desc:'НОД(17; 18) =',options:[{text:'1',correct:true},{text:'2',correct:false},{text:'17',correct:false},{text:'18',correct:false}]},
+            {type:'choice-grid',desc:'НОД(48; 36) =',options:[{text:'4',correct:false},{text:'6',correct:false},{text:'12',correct:true},{text:'24',correct:false}]},
+            {type:'choice-grid',desc:'НОД(12; 36) =',options:[{text:'3',correct:false},{text:'4',correct:false},{text:'6',correct:false},{text:'12',correct:true}]},
+            {type:'choice-grid',desc:'НОД(2002; 2003) =',options:[{text:'1',correct:true},{text:'2',correct:false},{text:'2002',correct:false},{text:'2003',correct:false}]},
+            {type:'choice-grid',desc:'НОД(175; 25) =',options:[{text:'5',correct:false},{text:'15',correct:false},{text:'25',correct:true},{text:'35',correct:false}]},
+            {type:'choice-grid',desc:'НОД(13; 14) =',options:[{text:'1',correct:true},{text:'2',correct:false},{text:'13',correct:false},{text:'14',correct:false}]},
+            {type:'choice-grid',desc:'НОД(24; 3) =',options:[{text:'1',correct:false},{text:'2',correct:false},{text:'3',correct:true},{text:'6',correct:false}]},
+            {type:'choice-grid',desc:'НОД(72; 8) =',options:[{text:'2',correct:false},{text:'4',correct:false},{text:'6',correct:false},{text:'8',correct:true}]},
+            {type:'choice-grid',desc:'НОД(36; 12; 4) =',options:[{text:'2',correct:false},{text:'4',correct:true},{text:'6',correct:false},{text:'12',correct:false}]},
+            {type:'input',desc:'🔢 Разложи 20 на два множителя всеми способами (через запятую, например: 1*20, 2*10, 4*5)',answer:'1*20, 2*10, 4*5, 1x20, 2x10, 4x5'},
+            {type:'input',desc:'Разложи 46 на два множителя:',answer:'1*46, 2*23, 1x46, 2x23'},
+            {type:'input',desc:'Разложи 77 на два множителя:',answer:'1*77, 7*11, 1x77, 7x11'},
+            {type:'input',desc:'🔢 Разложи число 144 на простые множители и запиши со степенями (например: 2^4*3^2)',answer:'2^4*3^2, 2*2*2*2*3*3'},
+            {type:'input',desc:'Разложи число 256 на простые множители:',answer:'2^8, 2*2*2*2*2*2*2*2'},
+            {type:'input',desc:'Разложи число 360 на простые множители:',answer:'2^3*3^2*5, 2*2*2*3*3*5'},
+            {type:'input',desc:'Разложи число 1000 на простые множители:',answer:'2^3*5^3, 2*2*2*5*5*5'},
+            {type:'input',desc:'🔄 Восстанови число по разложению: 2² × 3 × 5 =',answer:'60'},
+            {type:'input',desc:'Восстанови число: 2³ × 3² × 7 =',answer:'504'},
+            {type:'input',desc:'Восстанови число: 2⁴ × 5² =',answer:'400'},
+            {type:'input',desc:'Восстанови число: 3² × 5 × 11 =',answer:'495'},
+            {type:'input',desc:'🔢 Разложи на простые множители число 48:',answer:'2^4*3, 2*2*2*2*3'},
+            {type:'input',desc:'Разложи на простые множители число 72:',answer:'2^3*3^2, 2*2*2*3*3'},
+            {type:'input',desc:'Разложи на простые множители число 105:',answer:'3*5*7'},
+            {type:'input',desc:'Разложи на простые множители число 126:',answer:'2*3^2*7, 2*3*3*7'},
+            {type:'input',desc:'Разложи на простые множители число 180:',answer:'2^2*3^2*5, 2*2*3*3*5'},
+            {type:'matching',desc:'🔗 Соедини каждое число с его делителем:',pairs:[{id:1,left:'24',right:'3'},{id:2,left:'35',right:'5'},{id:3,left:'42',right:'7'},{id:4,left:'56',right:'4'},{id:5,left:'63',right:'9'},{id:6,left:'72',right:'8'}]},
+            {type:'matching',desc:' Соедини число с признаком делимости:',pairs:[{id:1,left:'1230',right:'Сумма цифр делится на 3'},{id:2,left:'1004',right:'Две последние цифры делятся на 4'},{id:3,left:'8888',right:'Число чётное'},{id:4,left:'9375',right:'Оканчивается на 5'},{id:5,left:'9999',right:'Сумма цифр делится на 9'}]},
+            {type:'input',desc:'✏️ Вставь цифру в 2☐8, чтобы делилось на 3 (все варианты через запятую):',answer:'2,5,8'},
+            {type:'input',desc:'Вставь цифру в 7☐5, чтобы делилось на 5 (любая подходящая):',answer:'0,1,2,3,4,5,6,7,8,9'},
+            {type:'input',desc:'Вставь последнюю цифру в 12☐, чтобы делилось на 2 и на 5:',answer:'0'},
+            {type:'input',desc:'Вставь цифру в 4☐2, чтобы делилось на 4 (варианты через запятую):',answer:'1,3,5,7,9'},
+            {type:'dragdrop',desc:'📦 Распредели числа по группам делимости:',items:['12','15','18','20','24','25','30','35','36','40'],zones:[{id:'div2',label:'Делятся на 2'},{id:'div3',label:'Делятся на 3'},{id:'div5',label:'Делятся на 5'}]}
+        ]
+    },
+    { id:'mod4', title:'4. Действия со смешанными числами', hasTheory:true, theoryContent:{title:'📚 Смешанные числа', formula:'Смешанное число — это число, состоящее из целой и дробной частей.\n\nПри сложении и вычитании смешанных чисел целые и дробные части складываются (вычитаются) отдельно.', example:''}, tasks:[
+        {type:'input',desc:'🔢 Представь неправильную дробь <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">17</span><span class="mixed-denominator">5</span></span></span> в виде смешанного числа:',answer:'3 2/5, 32/5'},
+        {type:'input',desc:'Представь <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">29</span><span class="mixed-denominator">6</span></span></span> в виде смешанного числа:',answer:'4 5/6, 45/6'},
+        {type:'input',desc:'Представь <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">43</span><span class="mixed-denominator">8</span></span></span> в виде смешанного числа:',answer:'5 3/8, 53/8'},
+        {type:'input',desc:'Представь <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">56</span><span class="mixed-denominator">9</span></span></span> в виде смешанного числа:',answer:'6 2/9, 62/9'},
+        {type:'input',desc:'Представь <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">100</span><span class="mixed-denominator">7</span></span></span> в виде смешанного числа:',answer:'14 2/7, 142/7'},
+        {type:'choice',desc:'Сравни числа: <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span> и <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">5</span></span></span>',options:[{text:'>',correct:true},{text:'<',correct:false},{text:'=',correct:false}]},
+        {type:'choice',desc:'Сравни числа: <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">4</span></span></span> и <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">7</span><span class="mixed-denominator">8</span></span></span>',options:[{text:'>',correct:false},{text:'<',correct:true},{text:'=',correct:false}]},
+        {type:'choice',desc:'Сравни числа: <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">3</span></span></span> и <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">6</span></span></span>',options:[{text:'>',correct:false},{text:'<',correct:true},{text:'=',correct:false}]},
+        {type:'choice',desc:'Сравни числа: <span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">4</span></span></span> и <span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">12</span></span></span>',options:[{text:'>',correct:false},{text:'<',correct:false},{text:'=',correct:true}]},
+        {type:'input',desc:'✏️ Выдели целую часть из дроби <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">22</span><span class="mixed-denominator">7</span></span></span>:',answer:'3 1/7, 31/7'},
+        {type:'input',desc:'Выдели целую часть из дроби <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">35</span><span class="mixed-denominator">8</span></span></span>:',answer:'4 3/8, 43/8'},
+        {type:'input',desc:'Выдели целую часть из дроби <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">47</span><span class="mixed-denominator">5</span></span></span>:',answer:'9 2/5, 92/5'},
+        {type:'input',desc:'Выдели целую часть из дроби <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">100</span><span class="mixed-denominator">9</span></span></span>:',answer:'11 1/9, 111/9'},
+        {type:'input',desc:'Выдели целую часть из дроби <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">64</span><span class="mixed-denominator">6</span></span></span>:',answer:'10 4/6, 10 2/3, 104/6, 102/3'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">5</span></span></span> + <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">5</span></span></span> =',answer:'5 3/5, 53/5'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">7</span></span></span> + <span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">7</span></span></span> =',answer:'9 5/7, 95/7'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">4</span><span class="mixed-denominator">9</span></span></span> + <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">9</span></span></span> =',answer:'4, 4'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">8</span></span></span> + <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">8</span></span></span> =',answer:'5 6/8, 5 3/4, 56/8, 53/4'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">4</span><span class="mixed-denominator">7</span></span></span> - <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">7</span></span></span> =',answer:'3 2/7, 32/7'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">6</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">9</span></span></span> - <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">9</span></span></span> =',answer:'3 3/9, 3 1/3, 33/9, 31/3'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">8</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">5</span></span></span> - <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">5</span></span></span> =',answer:'4 2/5, 42/5'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">7</span><span class="mixed-fraction"><span class="mixed-numerator">7</span><span class="mixed-denominator">8</span></span></span> - <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">8</span></span></span> =',answer:'4 4/8, 4 1/2, 44/8, 41/2'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">3</span></span></span> + <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span> =',answer:'3 5/6, 35/6'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">5</span></span></span> + <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">4</span></span></span> =',answer:'5 13/20, 513/20'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">8</span></span></span> + <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">6</span></span></span> =',answer:'5 13/24, 513/24'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">6</span></span></span> + <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">4</span></span></span> =',answer:'4 7/12, 47/12'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">4</span></span></span> - <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">4</span></span></span> =',answer:'2 2/4, 2 1/2, 22/4, 21/2'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">5</span></span></span> - <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">4</span><span class="mixed-denominator">5</span></span></span> =',answer:'2 3/5, 23/5'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">6</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">7</span></span></span> - <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">7</span></span></span> =',answer:'3 3/7, 33/7'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">7</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">9</span></span></span> - <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">9</span></span></span> =',answer:'3 6/9, 3 2/3, 36/9, 32/3'},
+        {type:'input',desc:'Вычислите: ___ + <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">3</span></span></span> = <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">3</span></span></span>',answer:'2 1/3, 21/3'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">7</span></span></span> - ___ = <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">7</span></span></span>',answer:'3 2/7, 32/7'},
+        {type:'input',desc:'Вычислите: ___ - <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">8</span></span></span> = <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">8</span></span></span>',answer:'3 8/8, 4, 4'},
+        {type:'input',desc:'Вычислите: <span class="mixed-num"><span class="mixed-whole">6</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">9</span></span></span> + ___ = <span class="mixed-num"><span class="mixed-whole">8</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">9</span></span></span>',answer:'1 6/9, 1 2/3, 16/9, 12/3'},
+        {type:'input',desc:'📏 <span class="mixed-num"><span class="mixed-whole">6</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">3</span></span></span> м ткани разрезали на куски по <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">3</span></span></span> м каждый. Сколько кусков получилось?',answer:'5'},
+        {type:'matching',desc:'🔗 Соедини пример с правильным ответом:',pairs:[{id:1,left:'<span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span> + <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span>',right:'4'},{id:2,left:'<span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">4</span></span></span> - <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">4</span></span></span>',right:'<span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span>'},{id:3,left:'<span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">3</span></span></span> × 3',right:'5'},{id:4,left:'<span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span> : <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">4</span></span></span>',right:'2'}]},
+        {type:'matching',desc:' Соедини смешанное число с равной ему десятичной дробью:',pairs:[{id:1,left:'<span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span>',right:'1,5'},{id:2,left:'<span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">4</span></span></span>',right:'1,25'},{id:3,left:'<span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">4</span></span></span>',right:'2,75'},{id:4,left:'<span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span>',right:'3,5'},{id:5,left:'<span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span>',right:'2,5'}]},
+        {type:'matching',desc:'🔗 Соедини пример вычитания с правильным ответом:',pairs:[{id:1,left:'<span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">4</span></span></span> - <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">4</span></span></span>',right:'<span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span>'},{id:2,left:'<span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">3</span></span></span> - <span class="mixed-num"><span class="mixed-whole">1</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">3</span></span></span>',right:'<span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">3</span></span></span>'},{id:3,left:'<span class="mixed-num"><span class="mixed-whole">6</span><span class="mixed-fraction"><span class="mixed-numerator">5</span><span class="mixed-denominator">8</span></span></span> - <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">8</span></span></span>',right:'<span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">3</span><span class="mixed-denominator">8</span></span></span>'},{id:4,left:'<span class="mixed-num"><span class="mixed-whole">7</span><span class="mixed-fraction"><span class="mixed-numerator">4</span><span class="mixed-denominator">5</span></span></span> - <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">5</span></span></span>',right:'<span class="mixed-num"><span class="mixed-whole">5</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">5</span></span></span>'}]}
+    ]},
+    { id:'mod5', title:'5. Отношения и пропорции', hasTheory:true, theoryContent:{title:'📚 Отношения, пропорции и круги', formula:'Пропорция: a : b = c : d (a×d = b×c)\n\nДлина окружности: C = 2πr = πd\nПлощадь круга: S = πr²\n\nПрямая пропорциональность: y = kx', example:''}, tasks:[
+        {type:'proportion-task',desc:'Запишите в виде равенства утверждение. Затем выберите, является ли полученное равенство пропорцией.<br><br>а) 8 относится к 7, как 4 относится к 3,5.',correctEquality:'8:7=4:3.5',isProportion:true},
+        {type:'proportion-task',desc:'Запишите в виде равенства утверждение. Затем выберите, является ли полученное равенство пропорцией.<br><br>б) 0,6 относится к <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">3</span></span></span>, как 21 относится к <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">23</span><span class="mixed-denominator">3</span></span></span>.',correctEquality:'0.6:2/3=21:23/3',isProportion:false},
+        {type:'proportion-task',desc:'Запишите в виде равенства утверждение. Затем выберите, является ли полученное равенство пропорцией.<br><br>в) отношение <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">9</span></span></span> к 0,2 равно отношению 17 к 15,3.',correctEquality:'2/9:0.2=17:15.3',isProportion:true},
+        {type:'input',desc:'Найдите неизвестный член пропорции:<br>а) <span class="mixed-num"><span class="mixed-whole">4</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">2</span></span></span> : <span class="mixed-num"><span class="mixed-whole">2</span><span class="mixed-fraction"><span class="mixed-numerator">2</span><span class="mixed-denominator">5</span></span></span> = <span class="mixed-num"><span class="mixed-whole">3</span><span class="mixed-fraction"><span class="mixed-numerator">1</span><span class="mixed-denominator">4</span></span></span> : t<br>t = ',answer:'1.8, 1,8, 9/5'},
+        {type:'input',desc:'Найдите неизвестный член пропорции:<br>б) <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">25</span><span class="mixed-denominator">6</span></span></span> : x = <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">20</span><span class="mixed-denominator">21</span></span></span> : <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">4</span><span class="mixed-denominator">7</span></span></span><br>x = ',answer:'5/3, 1.66, 1,66, 1 2/3'},
+        {type:'input',desc:'Найдите неизвестный член пропорции:<br>в) <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">42,6</span><span class="mixed-denominator">x</span></span></span> = <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">5,34</span><span class="mixed-denominator">4,45</span></span></span><br>x = ',answer:'35.5, 35,5'},
+        {type:'input',desc:'Найдите неизвестный член пропорции:<br>г) <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">q</span><span class="mixed-denominator">0,08</span></span></span> = <span class="mixed-num"><span class="mixed-whole"></span><span class="mixed-fraction"><span class="mixed-numerator">9,8</span><span class="mixed-denominator">0,28</span></span></span><br>q = ',answer:'2.8, 2,8'},
+        {type:'matching',desc:' Расстояние на местности равно 10 км. Соедини каждую длину отрезка на карте с масштабом, при котором это возможно.',pairs:[{id:1,left:'2 см',right:'1 : 500 000'},{id:2,left:'4 см',right:'1 : 250 000'},{id:3,left:'5 см',right:'1 : 200 000'},{id:4,left:'10 см',right:'1 : 100 000'},{id:5,left:'20 см',right:'1 : 50 000'}]},
+        {type:'input',desc:'Математику изучают за 210 уроков. Алгебра и геометрия относятся как 3 : 2, а вероятность и статистика — 35 уроков. Сколько уроков алгебры?',answer:'105'},
+        {type:'input',desc:'Сплав массой 4,56 кг состоит из олова и сурьмы в отношении 47 : 10. Сколько килограммов сурьмы в сплаве?',answer:'0.8, 0,8'},
+        {type:'multi-input',desc:'В магазин привезли 400 кг фруктов. Яблоки составляют 45 % всех фруктов, груши — 30 %, остальное — апельсины.',inputs:[{label:'а) Сколько килограммов яблок?',answer:'180'},{label:'б) Сколько килограммов груш?',answer:'120'},{label:'в) Сколько килограммов апельсинов?',answer:'100'},{label:'г) Сколько процентов составляют апельсины?',answer:'25'},{label:'д) Сколько процентов составляют яблоки от груш?',answer:'150'}]},
+        {type:'input',desc:'Вычислите длину окружности, если её радиус равен 24 см. Принять π = 3,14.',answer:'150.72, 150,72'},
+        {type:'input',desc:'Вычислите длину окружности, если её диаметр равен 50 см. Принять π = 3,14.',answer:'157'},
+        {type:'input',desc:'Найдите площадь круга, радиус которого равен 12 см. Принять π = 3,14.',answer:'452.16, 452,16'},
+        {type:'input',desc:'Найдите радиус окружности, если её длина равна 62,8 см. Принять π = 3,14.',answer:'10'},
+        {type:'input',desc:'Колесо диаметром 60 см сделало 1000 оборотов. Какое расстояние проехало колесо? Принять π = 3,14. Ответ выразите в метрах.',answer:'1884'},
+        {type:'choice',desc:'Длина окружности радиусом 5 см равна (π = 3,14):',options:[{text:'15,7 см',correct:false},{text:'31,4 см',correct:true},{text:'78,5 см',correct:false},{text:'314 см',correct:false}]},
+        {type:'choice',desc:'Площадь круга радиусом 10 см равна (π = 3,14):',options:[{text:'31,4 см²',correct:false},{text:'62,8 см²',correct:false},{text:'314 см²',correct:true},{text:'628 см²',correct:false}]},
+        {type:'choice',desc:'Если радиус окружности увеличить в 2 раза, то длина окружности:',options:[{text:'увеличится в 2 раза',correct:true},{text:'увеличится в 4 раза',correct:false},{text:'не изменится',correct:false},{text:'увеличится в π раз',correct:false}]},
+        {type:'choice',desc:'Диаметр окружности равен 10 см. Её длина равна (π = 3,14):',options:[{text:'15,7 см',correct:false},{text:'31,4 см',correct:true},{text:'62,8 см',correct:false},{text:'314 см',correct:false}]},
+        {type:'choice',desc:'Площадь круга диаметром 8 см равна (π = 3,14):',options:[{text:'25,12 см²',correct:false},{text:'50,24 см²',correct:true},{text:'100,48 см²',correct:false},{text:'200,96 см²',correct:false}]},
+        {type:'choice',desc:'Длина окружности прямо пропорциональна её радиусу.',options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}]},
+        {type:'choice',desc:'Площадь круга прямо пропорциональна его радиусу.',options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}]},
+        {type:'choice',desc:'Если радиус окружности увеличить на 2 см, то длина окружности увеличится на 2π см.',options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}]},
+        {type:'choice',desc:'Отношение длины окружности к её диаметру равно π.',options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}]},
+        {type:'choice',desc:'Площадь круга диаметром 4 см равна площади круга радиусом 2 см.',options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}]},
+        {type:'dragdrop',desc:'Распредели формулы в две колонки: «Длина окружности» и «Площадь круга».',items:['C = πd','C = 2πr','S = πr²','S = π(d/2)²','C = 2πR','S = πR²'],zones:[{id:'length',label:'Длина окружности'},{id:'area',label:'Площадь круга'}]},
+        {type:'dragdrop',desc:'Распредели величины в две колонки: «Прямо пропорциональны радиусу» и «Пропорциональны квадрату радиуса».',items:['Длина окружности','Площадь круга','Диаметр','Радиус','π'],zones:[{id:'linear',label:'Прямо пропорциональны радиусу'},{id:'square',label:'Пропорциональны квадрату радиуса'}]},
+        {type:'matching',desc:'Соедини каждый радиус с соответствующей длиной окружности (π = 3,14).',pairs:[{id:1,left:'2 см',right:'12,56 см'},{id:2,left:'3 см',right:'18,84 см'},{id:3,left:'4 см',right:'25,12 см'},{id:4,left:'5 см',right:'31,4 см'},{id:5,left:'6 см',right:'37,68 см'}]},
+        {type:'matching',desc:'Соедини каждый диаметр с соответствующей площадью круга (π = 3,14).',pairs:[{id:1,left:'4 см',right:'12,56 см²'},{id:2,left:'6 см',right:'28,26 см²'},{id:3,left:'8 см',right:'50,24 см²'},{id:4,left:'10 см',right:'78,5 см²'},{id:5,left:'12 см',right:'113,04 см²'}]},
+        {type:'matching',desc:'Соедини каждую формулу с её названием.',pairs:[{id:1,left:'C = 2πr',right:'Длина окружности'},{id:2,left:'S = πr²',right:'Площадь круга'},{id:3,left:'C = πd',right:'Длина окружности (через диаметр)'},{id:4,left:'d = 2r',right:'Диаметр'}]},
+        {type:'matching',desc:'Соедини каждую фигуру с формулой для её площади (π = 3,14).',pairs:[{id:1,left:'Круг радиусом 5 см',right:'78,5 см²'},{id:2,left:'Круг диаметром 10 см',right:'78,5 см²'},{id:3,left:'Круг радиусом 3 см',right:'28,26 см²'},{id:4,left:'Круг диаметром 6 см',right:'28,26 см²'}]},
+        {type:'matching',desc:'Соедини каждый радиус с изменением длины окружности при увеличении радиуса на 1 см (π = 3,14).',pairs:[{id:1,left:'2 см',right:'6,28 см'},{id:2,left:'3 см',right:'6,28 см'},{id:3,left:'4 см',right:'6,28 см'},{id:4,left:'5 см',right:'6,28 см'}]},
+        {type:'input',desc:'Радиус окружности увеличили на 2 см. На сколько увеличится длина окружности? Принять π = 3,14.',answer:'12.56, 12,56'},
+        {type:'input',desc:'За 2,5 мин колесо тепловоза сделало 750 оборотов. Найдите скорость тепловоза, если диаметр его колеса равен 120 см. Ответ округли до десятых (км/ч).',answer:'50.9, 50,9'},
+        {type:'input',desc:'Длина экватора Сатурна приближённо равна 378,7 тыс. км. Чему равен радиус Сатурна? Принять π = 3,14. Ответ округли до сотен километров.',answer:'60300, 60300000'}
+    ]},
+    { 
+        id:'mod6', 
+        title:'6. Действия с рациональными числами', 
+        hasTheory: true,
+        theoryContent: {
+            title: '📚 Рациональные числа',
+            formula: 'Рациональные числа включают положительные, отрицательные числа и ноль.\n\n|a| — модуль числа a.\nПротивоположное число к a есть –a.',
+            example: '<strong>Правила знаков:</strong><br>(+) · (+) = +<br>(–) · (–) = +<br>(+) · (–) = –<br>(–) · (+) = –'
+        },
+        tasks:[
+            { type:'multi-input', desc:'Запишите температуру с помощью знака «+» или «–».', inputs:[
+                {label:'а) 25 градусов тепла', answer:'+25'},
+                {label:'б) 12 градусов мороза', answer:'-12'},
+                {label:'в) 0 градусов', answer:'0'},
+                {label:'г) 3 градуса выше нуля', answer:'+3'},
+                {label:'д) 8 градусов ниже нуля', answer:'-8'},
+                {label:'е) 1,5 градуса тепла', answer:'+1.5, +1,5'}
+            ]},
+            { type:'dragdrop', desc:'Распредели точки на координатной прямой в две колонки: «Справа от 0» и «Слева от 0».', items:['A(5)','B(–3)','D(–7)','E(2)','F(–1)','G(10)','H(–4)','I(8)','J(–9)','K(0,5)','L(–0,5)'], zones:[{id:'right',label:'Справа от 0'},{id:'left',label:'Слева от 0'}] },
+            { type:'choice', desc:'Определи, верно ли утверждение: «Число 0 является положительным».', options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}] },
+            { type:'choice', desc:'Определи, верно ли утверждение: «Число –5 является отрицательным».', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'choice', desc:'Определи, верно ли утверждение: «Число +7 — положительное».', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'choice', desc:'Определи, верно ли утверждение: «Число –0,5 является натуральным».', options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}] },
+            { type:'choice', desc:'Определи, верно ли утверждение: «Число 1 — натуральное».', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'choice', desc:'Определи, верно ли утверждение: «Число –10 — целое».', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'multi-input', desc:'Запиши координату точки.', inputs:[
+                {label:'Точка A расположена правее 0 на 4 единицы', answer:'4'},
+                {label:'Точка B расположена левее 0 на 7 единиц', answer:'-7'},
+                {label:'Точка C расположена правее 0 на 2,5 единицы', answer:'2.5, 2,5'},
+                {label:'Точка D расположена левее 0 на 8 единиц', answer:'-8'},
+                {label:'Точка E совпадает с началом отсчёта', answer:'0'}
+            ]},
+            { type:'choice', desc:'В строке «–5; 0; 3,5; 10» найди число, которое не является целым.', options:[{text:'–5',correct:false},{text:'0',correct:false},{text:'3,5',correct:true},{text:'10',correct:false}] },
+            { type:'choice', desc:'В строке «7; –2; 0,25; –8» найди число, которое не является целым.', options:[{text:'7',correct:false},{text:'–2',correct:false},{text:'0,25',correct:true},{text:'–8',correct:false}] },
+            { type:'choice', desc:'В строке «–1; 2/3; 5; –3» найди число, которое не является целым.', options:[{text:'–1',correct:false},{text:'2/3',correct:true},{text:'5',correct:false},{text:'–3',correct:false}] },
+            { type:'dragdrop', desc:'Распредели числа в три колонки.', items:['5','–3','0','0,5','10','–7','2/3','–1','8','–0,25','1','–4'], zones:[{id:'nat',label:'Натуральные'},{id:'int',label:'Целые, но не натуральные'},{id:'frac',label:'Дробные (не целые)'}] },
+            { type:'multi-input', desc:'Запиши число, противоположное данному.', inputs:[
+                {label:'8', answer:'-8'},
+                {label:'–15', answer:'15'},
+                {label:'0', answer:'0'},
+                {label:'–3,7', answer:'3.7, 3,7'},
+                {label:'2/3', answer:'-2/3'},
+                {label:'–5 1/4', answer:'5 1/4'}
+            ]},
+            { type:'matching', desc:'Соедини каждое число с его противоположным.', pairs:[
+                {id:1, left:'23', right:'–23'}, {id:2, left:'–47', right:'47'}, {id:3, left:'0', right:'0'},
+                {id:4, left:'–1,2', right:'1,2'}, {id:5, left:'3/4', right:'–3/4'}, {id:6, left:'–6 2/5', right:'6 2/5'},
+                {id:7, left:'9,7', right:'–9,7'}, {id:8, left:'–5 1/2', right:'5 1/2'}
+            ]},
+            { type:'multi-input', desc:'Упрости запись (раскрой знаки).', inputs:[
+                {label:'–(–7)', answer:'7'},
+                {label:'–(+3)', answer:'-3'},
+                {label:'+(–9)', answer:'-9'},
+                {label:'–(–(–2))', answer:'-2'},
+                {label:'–(–(–(–5)))', answer:'5'},
+                {label:'+(–(–4))', answer:'4'}
+            ]},
+            { type:'dragdrop', desc:'Перетащи каждое число к его противоположному.', items:['15','–8','0','2,5','–3/4','10','–15','8','–2,5','3/4','–10'], zones:[{id:'pair1',label:'Пара 15/-15'},{id:'pair2',label:'Пара -8/8'},{id:'pair3',label:'Пара 0'},{id:'pair4',label:'Пара 2.5/-2.5'},{id:'pair5',label:'Пара -3/4 / 3/4'},{id:'pair6',label:'Пара 10/-10'}] },
+            { type:'multi-input', desc:'Найди значение выражения –(–(–x)).', inputs:[
+                {label:'при x = 5', answer:'-5'},
+                {label:'при x = –3', answer:'3'},
+                {label:'при x = 0', answer:'0'},
+                {label:'при x = –7,5', answer:'7.5, 7,5'}
+            ]},
+            { type:'choice', desc:'Верно ли равенство: –(–9) = 9?', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'choice', desc:'Верно ли равенство: –(+4) = 4?', options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}] },
+            { type:'choice', desc:'Верно ли равенство: –(–(–2)) = 2?', options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}] },
+            { type:'choice', desc:'Верно ли равенство: +(–7) = –7?', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'multi-input', desc:'Найди модуль числа.', inputs:[
+                {label:'|7|', answer:'7'}, {label:'|–12|', answer:'12'}, {label:'|0|', answer:'0'},
+                {label:'|–3,8|', answer:'3.8, 3,8'}, {label:'|4/7|', answer:'4/7'}, {label:'|–2 3/4|', answer:'2 3/4'},
+                {label:'|9,2|', answer:'9.2, 9,2'}, {label:'|–1 1/3|', answer:'1 1/3'}
+            ]},
+            { type:'choice', desc:'Какое число имеет больший модуль: –15 или 12?', options:[{text:'–15',correct:true},{text:'12',correct:false}] },
+            { type:'choice', desc:'Какое число имеет больший модуль: –7,3 или –8,1?', options:[{text:'–7,3',correct:false},{text:'–8,1',correct:true}] },
+            { type:'choice', desc:'Какое число имеет больший модуль: 0 или –5?', options:[{text:'0',correct:false},{text:'–5',correct:true}] },
+            { type:'choice', desc:'Какое число имеет больший модуль: 4,5 или –4,5?', options:[{text:'4,5',correct:false},{text:'–4,5',correct:false}] }, 
+            { type:'choice', desc:'Какое число имеет больший модуль: –1/3 или 1/4?', options:[{text:'–1/3',correct:true},{text:'1/4',correct:false}] },
+            { type:'multi-input', desc:'Найди все числа, модуль которых равен:', inputs:[
+                {label:'5', answer:'5, -5'}, {label:'0', answer:'0'}, {label:'3,7', answer:'3.7, -3.7, 3,7, -3,7'},
+                {label:'1/3', answer:'1/3, -1/3'}, {label:'2,5', answer:'2.5, -2.5, 2,5, -2,5'}, {label:'1', answer:'1, -1'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение.', inputs:[
+                {label:'|x| = 7', answer:'7, -7'}, {label:'|x| = 0', answer:'0'}, {label:'|x| = –3', answer:'нет корней'},
+                {label:'|x| = 2,4', answer:'2.4, -2.4, 2,4, -2,4'}, {label:'|x| = 1/2', answer:'1/2, -1/2'}, {label:'|x| = –1', answer:'нет корней'}
+            ]},
+            { type:'multi-input', desc:'Вычисли.', inputs:[
+                {label:'|–7| + |–3|', answer:'10'}, {label:'|5| – |–2|', answer:'3'}, {label:'|–4| × |–6|', answer:'24'},
+                {label:'|12| : |–3|', answer:'4'}, {label:'|–0,5| × |–8|', answer:'4'}, {label:'|–15| – |–10|', answer:'5'}
+            ]},
+            { type:'dragdrop', desc:'Расположи числа в порядке возрастания их модулей.', items:['–5','3','–7','0','2','–4','6','–1','8'], zones:[{id:'order',label:'Порядок возрастания модуля'}] },
+            { type:'choice', desc:'Выбери правильный знак сравнения: –5 □ 0', options:[{text:'>',correct:false},{text:'<',correct:true},{text:'=',correct:false}] },
+            { type:'choice', desc:'Выбери правильный знак сравнения: –3 □ –7', options:[{text:'>',correct:true},{text:'<',correct:false},{text:'=',correct:false}] },
+            { type:'choice', desc:'Выбери правильный знак сравнения: 4 □ –2', options:[{text:'>',correct:true},{text:'<',correct:false},{text:'=',correct:false}] },
+            { type:'choice', desc:'Выбери правильный знак сравнения: –1,5 □ –1,2', options:[{text:'>',correct:false},{text:'<',correct:true},{text:'=',correct:false}] },
+            { type:'choice', desc:'Выбери правильный знак сравнения: 0 □ –8', options:[{text:'>',correct:true},{text:'<',correct:false},{text:'=',correct:false}] },
+            { type:'choice', desc:'Выбери правильный знак сравнения: –2/3 □ –1/3', options:[{text:'>',correct:false},{text:'<',correct:true},{text:'=',correct:false}] },
+            { type:'dragdrop', desc:'Расположи числа в порядке возрастания.', items:['–5','0','3','–8','–1','7','–3','2','–6','4','–2','1'], zones:[{id:'asc',label:'Возрастание'}] },
+            { type:'dragdrop', desc:'Расположи числа в порядке убывания.', items:['–2','5','–7','1','0','–3','4','–1','2','–4','3','–5'], zones:[{id:'desc',label:'Убывание'}] },
+            { type:'multi-input', desc:'Запиши все целые числа, которые находятся между числами:', inputs:[
+                {label:'–5 и 3', answer:'-4,-3,-2,-1,0,1,2'}, {label:'–7 и –2', answer:'-6,-5,-4,-3'}, {label:'0 и 5', answer:'1,2,3,4'},
+                {label:'–4 и 2', answer:'-3,-2,-1,0,1'}, {label:'–8 и –4', answer:'-7,-6,-5'}, {label:'–1 и 4', answer:'0,1,2,3'}
+            ]},
+            { type:'choice', desc:'Какое число больше: –8 или –5?', options:[{text:'–8',correct:false},{text:'–5',correct:true}] },
+            { type:'choice', desc:'Какое число больше: –2,5 или –3,5?', options:[{text:'–2,5',correct:true},{text:'–3,5',correct:false}] },
+            { type:'choice', desc:'Какое число больше: –1/4 или –1/2?', options:[{text:'–1/4',correct:true},{text:'–1/2',correct:false}] },
+            { type:'choice', desc:'Какое число больше: –0,1 или –0,9?', options:[{text:'–0,1',correct:true},{text:'–0,9',correct:false}] },
+            { type:'choice', desc:'Какое число больше: –100 или –99?', options:[{text:'–100',correct:false},{text:'–99',correct:true}] },
+            { type:'input', desc:'A = –3 + 5; B = –7 + 2. Какое из чисел больше? (Введи A или B)', answer:'A' },
+            { type:'input', desc:'A = –4 – 2; B = –3 – 1. Какое из чисел больше? (Введи A или B)', answer:'B' },
+            { type:'multi-input', desc:'Выполни сложение.', inputs:[
+                {label:'7 + (–3)', answer:'4'}, {label:'–5 + 8', answer:'3'}, {label:'–4 + (–2)', answer:'-6'},
+                {label:'6 + (–9)', answer:'-3'}, {label:'–7 + 0', answer:'-7'}, {label:'–2 + 5', answer:'3'}
+            ]},
+            { type:'multi-input', desc:'Найди сумму.', inputs:[
+                {label:'–8 + (–12)', answer:'-20'}, {label:'–15 + (–23)', answer:'-38'}, {label:'–4,3 + (–5,7)', answer:'-10'},
+                {label:'–2/5 + (–1/5)', answer:'-3/5'}, {label:'–3,2 + (–4,8)', answer:'-8'}, {label:'–1/3 + (–2/3)', answer:'-1'}
+            ]},
+            { type:'multi-input', desc:'Выполни сложение.', inputs:[
+                {label:'15 + (–8)', answer:'7'}, {label:'–12 + 7', answer:'-5'}, {label:'–4,8 + 6,3', answer:'1.5, 1,5'},
+                {label:'3,5 + (–5,2)', answer:'-1.7, -1,7'}, {label:'–2/3 + 5/6', answer:'1/6'}, {label:'–7,5 + 4,2', answer:'-3.3, -3,3'}
+            ]},
+            { type:'multi-input', desc:'Вставь пропущенное число.', inputs:[
+                {label:'–7 + ___ = –3', answer:'4'}, {label:'___ + (–5) = 2', answer:'7'}, {label:'–4 + ___ = –9', answer:'-5'},
+                {label:'___ + 8 = 3', answer:'-5'}, {label:'–2 + ___ = –7', answer:'-5'}, {label:'___ + (–6) = –1', answer:'5'}
+            ]},
+            { type:'multi-input', desc:'Найди сумму.', inputs:[
+                {label:'–5 + 3 + (–2)', answer:'-4'}, {label:'–4 + (–7) + 6', answer:'-5'}, {label:'8 + (–3) + (–5)', answer:'0'},
+                {label:'–2 + (–3) + 5 + (–1)', answer:'-1'}, {label:'7 + (–4) + (–2) + 3', answer:'4'}, {label:'–1 + 2 + (–3) + 4 + (–5)', answer:'-3'}
+            ]},
+            { type:'input', desc:'Ученик вычислил: –5 + 8 = –13. Найди ошибку и запиши правильный ответ.', answer:'3' },
+            { type:'multi-input', desc:'Выполни вычитание.', inputs:[
+                {label:'8 – (–5)', answer:'13'}, {label:'–12 – 4', answer:'-16'}, {label:'–7 – (–3)', answer:'-4'},
+                {label:'5 – 9', answer:'-4'}, {label:'–2,5 – (–4,5)', answer:'2'}, {label:'–3 – 7', answer:'-10'}
+            ]},
+            { type:'multi-input', desc:'Замени вычитание сложением и вычисли.', inputs:[
+                {label:'12 – 20', answer:'-8'}, {label:'–5 – 8', answer:'-13'}, {label:'–3 – (–7)', answer:'4'},
+                {label:'0 – 15', answer:'-15'}, {label:'4 – (–6)', answer:'10'}
+            ]},
+            { type:'multi-input', desc:'Запиши выражение в виде суммы и вычисли.', inputs:[
+                {label:'–5 – 3 – 2 + 7', answer:'-3'}, {label:'8 – 4 – 9 + 2', answer:'-3'}, {label:'–2 – (–3) – 5 + 4', answer:'0'},
+                {label:'0 – 7 – (–4) – 1', answer:'-4'}, {label:'–6 – (–2) – 5 + 8', answer:'-1'}
+            ]},
+            { type:'multi-input', desc:'Найди расстояние между точками на координатной прямой.', inputs:[
+                {label:'A(–3) и B(5)', answer:'8'}, {label:'M(–7) и N(–2)', answer:'5'}, {label:'C(4) и D(–5)', answer:'9'},
+                {label:'K(–8) и L(0)', answer:'8'}, {label:'P(–1) и Q(–9)', answer:'8'}, {label:'R(2,5) и S(–3,5)', answer:'6'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение.', inputs:[
+                {label:'x + 7 = –3', answer:'-10'}, {label:'x – 5 = –2', answer:'3'}, {label:'4 + x = –1', answer:'-5'},
+                {label:'x – (–3) = 7', answer:'4'}, {label:'–2 + x = –8', answer:'-6'}, {label:'x – 9 = –4', answer:'5'}
+            ]},
+            { type:'input', desc:'A = 5 – (–3); B = 5 + (–3). Какое из чисел больше? (Введи A или B)', answer:'A' },
+            { type:'multi-input', desc:'Выполни умножение.', inputs:[
+                {label:'5 × (–4)', answer:'-20'}, {label:'–7 × 3', answer:'-21'}, {label:'–6 × (–2)', answer:'12'},
+                {label:'–8 × 0', answer:'0'}, {label:'9 × (–3)', answer:'-27'}, {label:'–4 × (–5)', answer:'20'}
+            ]},
+            { type:'multi-input', desc:'Выполни умножение.', inputs:[
+                {label:'–3 × (–2) × (–1)', answer:'-6'}, {label:'2 × (–4) × 5', answer:'-40'}, {label:'–1 × (–2) × (–3) × (–4)', answer:'24'},
+                {label:'–5 × 2 × (–3)', answer:'30'}, {label:'(–2)', answer:'16'}, {label:'(–3)³', answer:'-27'}
+            ]},
+            { type:'choice', desc:'Определи знак произведения: (–3) × 5 × (–2)', options:[{text:'+',correct:true},{text:'–',correct:false},{text:'0',correct:false}] },
+            { type:'choice', desc:'Определи знак произведения: (–1) × (–2) × (–3) × (–4)', options:[{text:'+',correct:true},{text:'–',correct:false},{text:'0',correct:false}] },
+            { type:'choice', desc:'Определи знак произведения: (–5) × (–3) × 0 × 7', options:[{text:'+',correct:false},{text:'–',correct:false},{text:'0',correct:true}] },
+            { type:'choice', desc:'Определи знак произведения: (–8) × (–2) × (–1) × 2', options:[{text:'+',correct:false},{text:'–',correct:true},{text:'0',correct:false}] },
+            { type:'choice', desc:'Определи знак произведения: 4 × (–5) × (–6)', options:[{text:'+',correct:true},{text:'–',correct:false},{text:'0',correct:false}] },
+            { type:'multi-input', desc:'Вычисли.', inputs:[
+                {label:'(–2)²', answer:'4'}, {label:'(–3)³', answer:'-27'}, {label:'(–1)⁴', answer:'1'},
+                {label:'(–1)', answer:'-1'}, {label:'(–4)²', answer:'16'}, {label:'(–2)⁵', answer:'-32'}
+            ]},
+            { type:'multi-input', desc:'Вставь пропущенное число.', inputs:[
+                {label:'(–5) × ___ = –20', answer:'4'}, {label:'___ × (–3) = 15', answer:'-5'}, {label:'(–4) × ___ = 12', answer:'-3'},
+                {label:'___ × (–7) = –28', answer:'4'}, {label:'(–2) × ___ = 0', answer:'0'}
+            ]},
+            { type:'input', desc:'A = (–3) × (–4); B = (–2) × (–5). Какое из чисел больше? (Введи A или B)', answer:'A' },
+            { type:'multi-input', desc:'Выполни деление.', inputs:[
+                {label:'12 : (–3)', answer:'-4'}, {label:'–24 : 6', answer:'-4'}, {label:'–18 : (–2)', answer:'9'},
+                {label:'0 : (–5)', answer:'0'}, {label:'–36 : (–9)', answer:'4'}, {label:'25 : (–5)', answer:'-5'}
+            ]},
+            { type:'choice', desc:'Верно ли, что деление выполняется нацело: –15 : 3?', options:[{text:'Да',correct:true},{text:'Нет',correct:false}] },
+            { type:'choice', desc:'Верно ли, что деление выполняется нацело: 20 : (–6)?', options:[{text:'Да',correct:false},{text:'Нет',correct:true}] },
+            { type:'choice', desc:'Верно ли, что деление выполняется нацело: –24 : (–8)?', options:[{text:'Да',correct:true},{text:'Нет',correct:false}] },
+            { type:'choice', desc:'Верно ли, что деление выполняется нацело: –7 : 2?', options:[{text:'Да',correct:false},{text:'Нет',correct:true}] },
+            { type:'multi-input', desc:'Вставь пропущенное число.', inputs:[
+                {label:'(–24) : ___ = 6', answer:'-4'}, {label:'___ : (–4) = –5', answer:'20'}, {label:'18 : ___ = –3', answer:'-6'},
+                {label:'___ : 5 = –7', answer:'-35'}, {label:'(–32) : ___ = –8', answer:'4'}
+            ]},
+            { type:'choice', desc:'Определи знак частного: (–36) : (–4)', options:[{text:'+',correct:true},{text:'–',correct:false}] },
+            { type:'choice', desc:'Определи знак частного: 15 : (–3)', options:[{text:'+',correct:false},{text:'–',correct:true}] },
+            { type:'choice', desc:'Определи знак частного: (–42) : 7', options:[{text:'+',correct:false},{text:'–',correct:true}] },
+            { type:'choice', desc:'Определи знак частного: 0 : (–5)', options:[{text:'+',correct:false},{text:'–',correct:false},{text:'0',correct:true}] },
+            { type:'multi-input', desc:'Вычисли.', inputs:[
+                {label:'(–48) : (–6) : 2', answer:'4'}, {label:'36 : (–4) × (–3)', answer:'27'}, {label:'(–24) × 2 : (–8)', answer:'6'},
+                {label:'(–50) : 5 : (–2)', answer:'5'}
+            ]},
+            { type:'input', desc:'A = (–32) : (–8); B = (–24) : (–6). Сравните числа (Введи "равны", если равны, или A/B)', answer:'равны' },
+            { type:'multi-input', desc:'Вычисли наиболее удобным способом.', inputs:[
+                {label:'–25 × 17 × 4', answer:'-1700'}, {label:'13 × (–5) + 7 × (–5)', answer:'-100'}, {label:'–8 × 23 + 8 × 17', answer:'-48'},
+                {label:'15 × (–3) + 15 × 7', answer:'60'}, {label:'–4 × 35 × 25', answer:'-3500'}
+            ]},
+            { type:'multi-input', desc:'Раскрой скобки и упрости.', inputs:[
+                {label:'–(a + 5)', answer:'-a-5'}, {label:'–(–b – 3)', answer:'b+3'}, {label:'–(c – 7)', answer:'-c+7'},
+                {label:'–(–d + 2)', answer:'d-2'}, {label:'–(2x – 3)', answer:'-2x+3'}, {label:'–(–3y + 4)', answer:'3y-4'}
+            ]},
+            { type:'multi-input', desc:'Найди коэффициент выражения.', inputs:[
+                {label:'–5x', answer:'-5'}, {label:'3ab', answer:'3'}, {label:'–x', answer:'-1'},
+                {label:'4 × (–2) × a', answer:'-8'}, {label:'(–3) × (–4) × y', answer:'12'}, {label:'–0,5m', answer:'-0.5, -0,5'}
+            ]},
+            { type:'multi-input', desc:'Приведи подобные слагаемые.', inputs:[
+                {label:'5x – 3x + 2x', answer:'4x'}, {label:'–4y + 7y – 2y', answer:'y'}, {label:'3a + 5 – 2a – 3', answer:'a+2'},
+                {label:'–2m – 4n + 5m – n', answer:'3m-5n'}, {label:'4c – 7 + 2c + 3', answer:'6c-4'}
+            ]},
+            { type:'multi-input', desc:'Вычисли, используя распределительное свойство.', inputs:[
+                {label:'38 × 7 + 62 × 7', answer:'700'}, {label:'25 × 99 + 25', answer:'2500'}, {label:'48 × 12 – 38 × 12', answer:'120'},
+                {label:'37 × 101', answer:'3737'}
+            ]},
+            { type:'choice', desc:'Верно ли равенство: (–a) × (–b) = a × b?', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'choice', desc:'Верно ли равенство: –(a + b) = –a – b?', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'choice', desc:'Верно ли равенство: –(a – b) = –a – b?', options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}] },
+            { type:'choice', desc:'Верно ли равенство: a : (–b) = –a : b?', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'multi-input', desc:'Представь число в виде дроби p/q.', inputs:[
+                {label:'5', answer:'5/1'}, {label:'–3', answer:'-3/1'}, {label:'0,75', answer:'3/4'},
+                {label:'–0,3', answer:'-3/10'}, {label:'2/3', answer:'2/3'}, {label:'–1,25', answer:'-5/4'}
+            ]},
+            { type:'choice', desc:'Какую из дробей нельзя представить в виде конечной десятичной дроби?', options:[{text:'1/2',correct:false},{text:'3/5',correct:false},{text:'1/3',correct:true},{text:'7/20',correct:false},{text:'4/25',correct:false},{text:'2/9',correct:true}] },
+            { type:'multi-input', desc:'Запиши в виде десятичной дроби.', inputs:[
+                {label:'4/5', answer:'0.8, 0,8'}, {label:'2/3', answer:'0.(6)'}, {label:'7/8', answer:'0.875, 0,875'},
+                {label:'5/6', answer:'0.8(3), 0,8(3)'}, {label:'3/25', answer:'0.12, 0,12'}
+            ]},
+            { type:'multi-input', desc:'Запиши периодическую дробь в виде обыкновенной.', inputs:[
+                {label:'0,(3)', answer:'1/3'}, {label:'0,(5)', answer:'5/9'}, {label:'0,(6)', answer:'2/3'}, {label:'0,1(6)', answer:'1/6'}
+            ]},
+            { type:'dragdrop', desc:'Распредели числа: «Рациональные» и «Иррациональные».', items:['5','–3,7','2/3','0','π','0,333...','√2','–1/4','1,5','0,101001000...'], zones:[{id:'rat',label:'Рациональные'},{id:'irr',label:'Иррациональные'}] },
+            { type:'input', desc:'Найди рациональное число, которое является целым и отрицательным (пример).', answer:'-1' },
+            { type:'input', desc:'Найди рациональное число, которое является дробным и положительным (пример).', answer:'0.5, 1/2' },
+            { type:'input', desc:'Найди рациональное число, которое является натуральным (пример).', answer:'1' },
+            { type:'input', desc:'Найди рациональное число, которое является целым, но не натуральным (пример).', answer:'0' }
+        ]
+    },
+    { 
+        id:'mod7', 
+        title:'7. Решение уравнений', 
+        hasTheory: true,
+        theoryContent: {
+            title: '📚 Уравнения',
+            formula: 'Уравнение — это равенство с неизвестным числом (x).\n\nКорень уравнения — значение x, при котором равенство верно.',
+            example: '<strong>Пример:</strong><br>x + 5 = 12<br>x = 12 - 5<br>x = 7'
+        },
+        tasks:[
+            { type:'multi-input', desc:'Раскрой скобки и запиши выражение без скобок.', inputs:[
+                {label:'а) 5 + (a + 3)', answer:'5+a+3'},
+                {label:'б) 12 + (x – 7)', answer:'12+x-7'},
+                {label:'в) –8 + (2 – y)', answer:'-8+2-y'},
+                {label:'г) 4 + (–c + 6)', answer:'4-c+6'},
+                {label:'д) 15 + (–3 + m)', answer:'15-3+m'},
+                {label:'е) 0 + (n – 9)', answer:'n-9'}
+            ]},
+            { type:'multi-input', desc:'Раскрой скобки (знак «минус» перед скобками).', inputs:[
+                {label:'а) 7 – (a + 4)', answer:'7-a-4'},
+                {label:'б) 15 – (x – 8)', answer:'15-x+8'},
+                {label:'в) –5 – (2 + y)', answer:'-5-2-y'},
+                {label:'г) 9 – (–c + 3)', answer:'9+c-3'},
+                {label:'д) –12 – (6 – m)', answer:'-12-6+m'},
+                {label:'е) 0 – (n + 5)', answer:'-n-5'}
+            ]},
+            { type:'input', desc:'Ученик раскрыл скобки: 8 – (x + 3) = 8 – x + 3. Найди ошибку и запиши правильный ответ.', answer:'8-x-3' },
+            { type:'multi-input', desc:'Раскрой скобки и упрости выражение.', inputs:[
+                {label:'а) (a + 5) – (b – 3)', answer:'a-b+8'},
+                {label:'б) (x – 2) + (4 – y)', answer:'x-y+2'},
+                {label:'в) (3 – c) – (c + 7)', answer:'-2c-4'},
+                {label:'г) (2m – 3) + (5 – m)', answer:'m+2'},
+                {label:'д) (4n – 1) – (2n + 6)', answer:'2n-7'},
+                {label:'е) (–3x + 2) – (4 – 5x)', answer:'2x-2'}
+            ]},
+            { type:'matching', desc:'Соедини выражение с правильным результатом после раскрытия скобок.', pairs:[
+                {id:1, left:'5 + (x – 3)', right:'x + 2'},
+                {id:2, left:'7 – (x + 2)', right:'5 – x'},
+                {id:3, left:'2x + (3 – x)', right:'x + 3'},
+                {id:4, left:'4 – (2x – 1)', right:'5 – 2x'},
+                {id:5, left:'(3x + 2) – (x – 4)', right:'2x + 6'}
+            ]},
+            { type:'multi-input', desc:'Раскрой скобки в левой части уравнения.', inputs:[
+                {label:'а) 2(x + 3) = 10', answer:'2x+6=10'},
+                {label:'б) –3(x – 4) = 12', answer:'-3x+12=12'},
+                {label:'в) 5(2x – 1) = 15', answer:'10x-5=15'},
+                {label:'г) –4(3y + 2) = –20', answer:'-12y-8=-20'},
+                {label:'д) 2(3a – 5) + 7 = 15', answer:'6a-10+7=15'}
+            ]},
+            { type:'multi-input', desc:'Найди коэффициент выражения.', inputs:[
+                {label:'5x', answer:'5'}, {label:'–3y', answer:'-3'}, {label:'ab', answer:'1'},
+                {label:'–cd', answer:'-1'}, {label:'2,5m', answer:'2.5, 2,5'}, {label:'–4/7 n', answer:'-4/7'}
+            ]},
+            { type:'multi-input', desc:'Упрости выражение и запиши его коэффициент.', inputs:[
+                {label:'3x × (–2)', answer:'-6'},
+                {label:'(–4a) × 5', answer:'-20'},
+                {label:'(–5b) × (–3)', answer:'15'},
+                {label:'2m × (–n) × 3', answer:'-6'},
+                {label:'(–0,5c) × 4d', answer:'-2'}
+            ]},
+            { type:'choice', desc:'Определи знак коэффициента выражения: (–a) × (–b)', options:[{text:'+',correct:true},{text:'–',correct:false}] },
+            { type:'choice', desc:'Определи знак коэффициента выражения: (–2x) × 3y', options:[{text:'+',correct:false},{text:'–',correct:true}] },
+            { type:'choice', desc:'Определи знак коэффициента выражения: (–4) × (–5a)', options:[{text:'+',correct:true},{text:'–',correct:false}] },
+            { type:'choice', desc:'Определи знак коэффициента выражения: 7m × (–2n)', options:[{text:'+',correct:false},{text:'–',correct:true}] },
+            { type:'multi-input', desc:'Упрости выражение и найди коэффициент.', inputs:[
+                {label:'–5 × (–2) × x', answer:'10'},
+                {label:'3 × (–4) × y', answer:'-12'},
+                {label:'–2 × 3 × (–a)', answer:'6'},
+                {label:'(–6) × (–5) × (–2m)', answer:'-60'}
+            ]},
+            { type:'choice', desc:'Верно ли утверждение? Коэффициент выражения 3ab равен 3.', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'choice', desc:'Верно ли утверждение? Коэффициент выражения –x равен 1.', options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}] },
+            { type:'choice', desc:'Верно ли утверждение? Коэффициент выражения –2 × (–3) × y равен –6.', options:[{text:'Истина',correct:false},{text:'Ложь',correct:true}] },
+            { type:'choice', desc:'Верно ли утверждение? Коэффициент выражения 0,5m × 4 равен 2.', options:[{text:'Истина',correct:true},{text:'Ложь',correct:false}] },
+            { type:'dragdrop', desc:'Распредели слагаемые по группам (одинаковая буквенная часть).', items:['3x','–2y','5x','4y','–x','7a','–3y','2x','–5a','y','6a','–4x'], zones:[{id:'x',label:'Группа x'},{id:'y',label:'Группа y'},{id:'a',label:'Группа a'}] },
+            { type:'multi-input', desc:'Приведи подобные слагаемые.', inputs:[
+                {label:'3x + 5x – 2x', answer:'6x'},
+                {label:'7y – 4y + y', answer:'4y'},
+                {label:'–2a – 3a + 6a', answer:'a'},
+                {label:'4m – 7m – m', answer:'-4m'},
+                {label:'5c + 2c – 8c + c', answer:'0'},
+                {label:'–3n – 2n + 5n – n', answer:'-n'}
+            ]},
+            { type:'multi-input', desc:'Приведи подобные слагаемые (с разными буквами).', inputs:[
+                {label:'3x + 4y – 2x + y', answer:'x+5y'},
+                {label:'5a – 2b – 3a + 4b', answer:'2a+2b'},
+                {label:'7c – 3d – 2c + 5d', answer:'5c+2d'},
+                {label:'–2m + 3n + 5m – 4n', answer:'3m-n'},
+                {label:'6x – 2y – 3x + 5y – x', answer:'2x+3y'},
+                {label:'–4a + 7b + 2a – 5b – a', answer:'-3a+2b'}
+            ]},
+            { type:'input', desc:'Ученик привёл подобные слагаемые: 4x – 3y + 2x – y = 6x – 2y. Найди ошибку и запиши правильный ответ.', answer:'6x-4y' },
+            { type:'matching', desc:'Соедини выражение с правильным результатом после приведения подобных.', pairs:[
+                {id:1, left:'3x + 5x', right:'8x'},
+                {id:2, left:'4y – 7y', right:'–3y'},
+                {id:3, left:'–2a + 5a – a', right:'2a'},
+                {id:4, left:'6m – 3m + 2m', right:'5m'},
+                {id:5, left:'–4c – 2c + 7c', right:'c'}
+            ]},
+            { type:'multi-input', desc:'Раскрой скобки и приведи подобные слагаемые.', inputs:[
+                {label:'3(x + 2) – 2x', answer:'x+6'},
+                {label:'4(2a – 1) + 3a', answer:'11a-4'},
+                {label:'2(3y + 4) – 5(y – 1)', answer:'y+13'},
+                {label:'–3(2x – 1) + 4(x + 2)', answer:'-2x+11'},
+                {label:'5(3m – 2) – 2(4m – 5)', answer:'7m'},
+                {label:'–2(4n + 1) + 3(2n – 3)', answer:'-2n-11'}
+            ]},
+            { type:'multi-input', desc:'Перенеси слагаемые с неизвестным в левую часть, числа — в правую.', inputs:[
+                {label:'3x + 5 = 2x – 1', answer:'3x-2x=-1-5'},
+                {label:'7y – 4 = 5y + 8', answer:'7y-5y=8+4'},
+                {label:'4a + 9 = –2a – 3', answer:'4a+2a=-3-9'},
+                {label:'–5m + 2 = 3m – 6', answer:'-5m-3m=-6-2'},
+                {label:'8c – 3 = –c + 15', answer:'8c+c=15+3'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение.', inputs:[
+                {label:'2x + 3 = 11', answer:'4'},
+                {label:'5y – 7 = 13', answer:'4'},
+                {label:'4a + 6 = 2a – 4', answer:'-5'},
+                {label:'3x – 8 = x + 2', answer:'5'},
+                {label:'7m – 5 = 3m + 15', answer:'5'},
+                {label:'2n – 7 = 5n + 2', answer:'-3'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение со скобками.', inputs:[
+                {label:'3(x + 4) = 21', answer:'3'},
+                {label:'4(2y – 1) = 12', answer:'2'},
+                {label:'–2(a + 3) = 10', answer:'-8'},
+                {label:'5(3x – 2) = 35', answer:'3'},
+                {label:'–3(4m – 5) = –21', answer:'3'},
+                {label:'2(5n + 1) – 3 = 15', answer:'1.6, 1,6'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение с дробными коэффициентами.', inputs:[
+                {label:'1/2 x = 5', answer:'10'},
+                {label:'2/3 y = 8', answer:'12'},
+                {label:'–3/4 a = 9', answer:'-12'},
+                {label:'0,2z = 7', answer:'35'},
+                {label:'–0,5m = –4', answer:'8'},
+                {label:'1/3 x + 2 = 5', answer:'9'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение с дробями и скобками.', inputs:[
+                {label:'1/2 (x + 4) = 3', answer:'2'},
+                {label:'2/3 (y – 1) = 4', answer:'7'},
+                {label:'–3/4 (a + 2) = 6', answer:'-10'},
+                {label:'0,2(3z – 1) = 1', answer:'2'},
+                {label:'1/4 (2x – 3) = 2', answer:'5.5, 5,5'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение с переменной в обеих частях.', inputs:[
+                {label:'3x – 4 = 2x + 5', answer:'9'},
+                {label:'5y + 2 = 3y – 6', answer:'-4'},
+                {label:'7a – 3 = 2a + 12', answer:'3'},
+                {label:'4m + 9 = –m – 1', answer:'-2'},
+                {label:'8n – 5 = 3n + 15', answer:'4'},
+                {label:'2x – 7 = 5x + 2', answer:'-3'}
+            ]},
+            { type:'input', desc:'Ученик решал уравнение 2(x – 3) = 10: 2x – 3 = 10; 2x = 13; x = 6,5. Найди ошибку и запиши правильное решение.', answer:'8' },
+            { type:'choice', desc:'Выбери корень уравнения: 3x + 5 = 20', options:[{text:'3',correct:false},{text:'4',correct:false},{text:'5',correct:true},{text:'6',correct:false}] },
+            { type:'choice', desc:'Выбери корень уравнения: 2(y – 4) = 12', options:[{text:'6',correct:false},{text:'8',correct:false},{text:'10',correct:true},{text:'12',correct:false}] },
+            { type:'choice', desc:'Выбери корень уравнения: 5a – 3 = 2a + 9', options:[{text:'2',correct:false},{text:'3',correct:false},{text:'4',correct:true},{text:'5',correct:false}] },
+            { type:'matching', desc:'Соедини уравнение с его корнем.', pairs:[
+                {id:1, left:'2x + 5 = 15', right:'5'},
+                {id:2, left:'3y – 4 = 14', right:'6'},
+                {id:3, left:'4a + 7 = 19', right:'3'},
+                {id:4, left:'5m – 2 = 13', right:'3'},
+                {id:5, left:'6n + 5 = 17', right:'2'}
+            ]},
+            { type:'multi-input', desc:'Задумали число, умножили его на 3 и прибавили 5, получили 20. Найди задуманное число.', inputs:[
+                {label:'Составь уравнение', answer:'3x+5=20'},
+                {label:'Ответ', answer:'5'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение с десятичными дробями.', inputs:[
+                {label:'0,5x + 1,2 = 3,7', answer:'5'},
+                {label:'1,3y – 2,4 = 2,8', answer:'4'},
+                {label:'2,4a + 3,6 = 1,8a – 1,2', answer:'-8'},
+                {label:'0,8m – 1,5 = 0,3m + 2,5', answer:'8'}
+            ]},
+            { type:'multi-input', desc:'Реши уравнение с тремя и более действиями.', inputs:[
+                {label:'2(3x – 4) – 5 = 9', answer:'3'},
+                {label:'3(2y + 1) – 4y = 13', answer:'5'},
+                {label:'4(a – 2) + 3a = 15', answer:'23/7'},
+                {label:'5(2m – 3) – 2(3m – 4) = 9', answer:'4'}
+            ]},
+            { type:'multi-input', desc:'В первом ящике в 3 раза больше яблок, чем во втором. Если из первого взять 8 кг, а во второй добавить 4 кг, то яблок станет поровну. Сколько яблок было во втором ящике?', inputs:[
+                {label:'Составь уравнение', answer:'3x-8=x+4'},
+                {label:'Ответ (кг)', answer:'6'}
+            ]},
+            { type:'multi-input', desc:'Автомобиль проехал расстояние между городами за 3 ч со скоростью 60 км/ч. С какой скоростью он должен ехать, чтобы проехать это расстояние за 2,5 ч?', inputs:[
+                {label:'Составь уравнение', answer:'3*60=2.5x'},
+                {label:'Ответ (км/ч)', answer:'72'}
+            ]},
+            { type:'multi-input', desc:'Карандаш стоит на 5 рублей дешевле ручки. За 4 карандаша и 2 ручки заплатили 70 рублей. Найди цену ручки.', inputs:[
+                {label:'Составь уравнение', answer:'4(x-5)+2x=70'},
+                {label:'Ответ (руб.)', answer:'15'}
+            ]},
+            { type:'multi-input', desc:'Отец в 4 раза старше сына. Через 5 лет отец будет в 3 раза старше сына. Сколько лет сыну сейчас?', inputs:[
+                {label:'Составь уравнение', answer:'4x+5=3(x+5)'},
+                {label:'Ответ (лет)', answer:'10'}
+            ]},
+            { type:'multi-input', desc:'Если число умножить на 5 и прибавить 7, то получится 42. Найди число.', inputs:[
+                {label:'Уравнение', answer:'5x+7=42'},
+                {label:'Ответ', answer:'7'}
+            ]},
+            { type:'multi-input', desc:'Периметр прямоугольника 40 см, а его длина на 4 см больше ширины. Найди ширину прямоугольника.', inputs:[
+                {label:'Составь уравнение', answer:'2(x+x+4)=40'},
+                {label:'Ответ (см)', answer:'8'}
+            ]},
+            { type:'multi-input', desc:'Число увеличили на 20% и получили 60. Найди первоначальное число.', inputs:[
+                {label:'Составь уравнение', answer:'x+0.2x=60'},
+                {label:'Ответ', answer:'50'}
+            ]},
+            { type:'multi-input', desc:'6 рабочих выполняют заказ за 8 дней. За сколько дней выполнят этот заказ 4 рабочих?', inputs:[
+                {label:'Составь уравнение', answer:'6*8=4x'},
+                {label:'Ответ (дней)', answer:'12'}
+            ]},
+            { type:'multi-input', desc:'В двух бочках было поровну воды. Когда из первой взяли 20 л, а во вторую добавили 30 л, во второй стало в 2 раза больше воды, чем в первой. Сколько воды было в каждой бочке сначала?', inputs:[
+                {label:'Составь уравнение', answer:'2(x-20)=x+30'},
+                {label:'Ответ (л)', answer:'70'}
+            ]}
+        ]
+    }
+];
+
+let currentModuleIndex = 0; let diceRolls = []; let isRolling = false; let selectedLeft = null; let selectedRight = null;
+function init() { renderNav(); renderModules(); }
+function showTOC() { document.getElementById('tocScreen').style.display = 'block'; document.getElementById('mainNav').style.display = 'none'; document.getElementById('contentArea').style.display = 'none'; }
+function showModule(index) {
+    currentModuleIndex = index;
+    document.getElementById('tocScreen').style.display = 'none';
+    document.getElementById('mainNav').style.display = 'flex';
+    document.getElementById('contentArea').style.display = 'block';
+    document.querySelectorAll('.nav-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+    document.querySelectorAll('.module-section').forEach((sec, i) => sec.classList.toggle('active', i === index));
+    document.getElementById('contentArea').scrollTop = 0;
+}
+function renderNav() {
+    const nav = document.getElementById('mainNav'); nav.innerHTML = '';
+    courseData.forEach((mod, index) => {
+        const btn = document.createElement('button'); btn.className = `nav-btn ${index === 0 ? 'active' : ''}`;
+        btn.textContent = mod.title; btn.onclick = () => showModule(index); nav.appendChild(btn);
+    });
+}
+function renderModules() {
+    const content = document.getElementById('contentArea');
+    content.innerHTML = '<button class="back-to-toc" onclick="showTOC()">📋 Вернуться к оглавлению</button>';
+    courseData.forEach((mod, mIndex) => {
+        const section = document.createElement('div'); section.className = 'module-section'; section.id = `section-${mIndex}`;
+        let html = `<h2 class="module-title">${mod.title}</h2>`;
+        if (mod.hasTheory && mod.theoryContent) {
+            html += `<div class="theory-box"><h3>${mod.theoryContent.title}</h3>${mod.theoryContent.formula ? `<div class="theory-formula">${mod.theoryContent.formula}</div>` : ''}<div class="theory-example">${mod.theoryContent.example || ''}</div></div>`;
+        }
+        if (mod.tasks.length === 0) { html += '<div style="text-align:center; padding:30px; color:#999;">Задания скоро появятся... 🚧</div>'; }
+        else { mod.tasks.forEach((task, tIndex) => { html += createTaskHTML(task, mIndex, tIndex); }); }
+        
+        // Добавляем кнопку отправки результатов в конце модуля
+        html += `<button class="submit-report-btn" onclick="sendReport(${mIndex})">📤 Отправить результаты учителю</button>`;
+        
+        html += `<div class="module-nav"><button class="nav-arrow" onclick="changeModule(-1)" ${mIndex === 0 ? 'disabled' : ''}>← Назад</button><button class="nav-arrow" onclick="changeModule(1)" ${mIndex === courseData.length - 1 ? 'disabled' : ''}>Вперёд →</button></div>`;
+        section.innerHTML = html; content.appendChild(section);
+    });
+}
+
+// Функция отправки отчета
+function sendReport(modIndex) {
+    if (!studentData.email) {
+        alert('Ошибка: Email учителя не указан. Пожалуйста, перезагрузите страницу и введите данные на обложке.');
+        return;
+    }
+
+    const moduleName = courseData[modIndex].title;
+    const moduleResults = resultsLog[modIndex] || {};
+    
+    let correctCount = 0;
+    let totalCount = Object.keys(moduleResults).length;
+    
+    if (totalCount === 0) {
+        alert('Вы еще не выполнили ни одного задания в этом модуле!');
+        return;
+    }
+
+    // Подсчет правильных ответов
+    for (let key in moduleResults) {
+        if (moduleResults[key] === 'correct') correctCount++;
+    }
+
+    const score = Math.round((correctCount / totalCount) * 100);
+    
+    const subject = `Результаты: ${studentData.name} - ${moduleName}`;
+    const body = `Учитель, здравствуйте!\n\nУченик: ${studentData.name}\nМодуль: ${moduleName}\n\nРезультат: ${correctCount} из ${totalCount} заданий верно (${score}%).\n\nПодробности:\n`;
+    
+    // Можно добавить детали по каждому заданию, если нужно
+    // for (let key in moduleResults) {
+    //     body += `Задание ${key}: ${moduleResults[key] === 'correct' ? 'Верно' : 'Ошибка'}\n`;
+    // }
+
+    window.location.href = `mailto:${studentData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function createTaskHTML(task, mIndex, tIndex) {
+    const taskId = `t-${mIndex}-${tIndex}`; let interactionHtml = '';
+    if (task.type === 'input') { interactionHtml = `<div class="input-group"><input type="text" id="${taskId}-input" placeholder="Твой ответ..."><button class="action-btn" onclick="checkInput('${taskId}', '${task.answer}', ${mIndex}, ${tIndex})">Проверить</button></div><div id="${taskId}-feedback" class="feedback"></div>`; }
+    else if (task.type === 'multi-input') {
+        interactionHtml = task.inputs.map((inp, i) => `<div style="margin-bottom:15px"><div style="margin-bottom:5px">${inp.label}</div><input type="text" id="${taskId}-input-${i}" placeholder="Ответ..."></div>`).join('') + `<button class="action-btn" onclick="checkMultiInput('${taskId}', ${JSON.stringify(task.inputs.map(i => i.answer))}, ${mIndex}, ${tIndex})">Проверить все</button><div id="${taskId}-feedback" class="feedback"></div>`;
+    }
+    else if (task.type === 'proportion-task') { interactionHtml = `<div class="input-group"><input type="text" id="${taskId}-eq" placeholder="a : b = c : d"></div><div class="radio-group"><span>Является пропорцией?</span><label class="radio-label"><input type="radio" name="${taskId}-prop" value="yes"> Да</label><label class="radio-label"><input type="radio" name="${taskId}-prop" value="no"> Нет</label></div><button class="action-btn" onclick="checkProportion('${taskId}', '${task.correctEquality}', ${task.isProportion}, ${mIndex}, ${tIndex})">Проверить</button><div id="${taskId}-feedback" class="feedback"></div>`; }
+    else if (task.type === 'choice') {
+        interactionHtml = `<div id="${taskId}-options" style="display:flex; flex-direction:column; gap:8px;">` + task.options.map(opt => `<button class="action-btn" style="background:white; color:#333; border:2px solid #ddd; text-align:left;" onclick="checkChoice('${taskId}', ${opt.correct}, this, ${mIndex}, ${tIndex})">${opt.text}</button>`).join('') + `</div><div id="${taskId}-feedback" class="feedback"></div>`;
+    }
+    else if (task.type === 'choice-grid') {
+        interactionHtml = `<div id="${taskId}-options" class="choice-options">` + task.options.map(opt => 
+            `<button class="choice-btn" data-correct="${opt.correct}" onclick="checkChoiceGrid('${taskId}', this, ${opt.correct}, ${mIndex}, ${tIndex})">${opt.text}</button>`
+        ).join('') + `</div><div id="${taskId}-feedback" class="feedback"></div>`;
+    }
+    else if (task.type === 'dragdrop') { interactionHtml = `<div class="dd-area"><div class="dd-source" id="${taskId}-source">${task.items.map(item => `<div class="draggable" draggable="true" ondragstart="drag(event)" data-val="${item}">${item}</div>`).join('')}</div><div class="dd-targets">${task.zones.map(zone => `<div class="dd-zone" ondrop="drop(event, '${taskId}', '${zone.id}')" ondragover="allowDrop(event)"><h4>${zone.label}</h4></div>`).join('')}</div></div><button class="action-btn" onclick="checkDragDrop('${taskId}', ${mIndex}, ${tIndex})">Проверить</button><div id="${taskId}-feedback" class="feedback"></div>`; }
+    else if (task.type === 'matching') {
+        let leftHtml = task.pairs.map(p => `<div class="match-item" onclick="selectMatch('${taskId}', ${p.id}, this)">${p.left}</div>`).join('');
+        let shuffledPairs = shuffle(task.pairs);
+        let rightHtml = shuffledPairs.map(p => `<div class="match-item" onclick="selectMatch('${taskId}', ${p.id}, this)">${p.right}</div>`).join('');
+        interactionHtml = `<div class="match-container"><div class="match-col">${leftHtml}</div><div class="match-col">${rightHtml}</div></div><div id="${taskId}-feedback" class="feedback"></div>`;
+    }
+    else if (task.type === 'dice') {
+        interactionHtml = `<div class="dice-container"><div class="dice" id="dice" onclick="rollDice()"><div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot visible"></div><div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot"></div><div class="dice-dot"></div></div><p style="margin-top: 10px; color: #666;">Нажми на кубик!</p><button class="dice-button" id="dice-button" onclick="rollDice()">🎲 Бросить</button><div class="roll-counter" id="roll-counter">Бросков: 0/5</div><div class="dice-results" id="dice-results"></div><div id="dice-average" style="display: none;"></div><button class="action-btn" onclick="resetDice()" style="margin-top: 15px;"> Заново</button></div>`;
+    }
+    return `<div class="task-card" id="card-${taskId}"><div class="task-header"><span class="task-type-badge">${getTaskTypeName(task.type)}</span></div><div class="task-text"><strong>Задание ${tIndex + 1}:</strong> ${task.desc}</div>${interactionHtml}</div>`;
+}
+
+function logResult(mIndex, tIndex, status) {
+    if (!resultsLog[mIndex]) resultsLog[mIndex] = {};
+    resultsLog[mIndex][tIndex] = status;
+}
+
+function checkChoiceGrid(taskId, btn, isCorrect, mIndex, tIndex) {
+    const feedback = document.getElementById(`${taskId}-feedback`);
+    const parent = document.getElementById(`${taskId}-options`);
+    Array.from(parent.children).forEach(b => { b.disabled = true; });
+    if (isCorrect) { 
+        btn.classList.add('correct'); 
+        feedback.textContent = "✅ Верно!"; 
+        feedback.className = "feedback success"; 
+        logResult(mIndex, tIndex, 'correct');
+    }
+    else { 
+        btn.classList.add('wrong'); 
+        const correctBtn = parent.querySelector(`[data-correct="true"]`); 
+        if(correctBtn) correctBtn.classList.add('correct'); 
+        feedback.textContent = "❌ Попробуй ещё раз."; 
+        feedback.className = "feedback error"; 
+        logResult(mIndex, tIndex, 'incorrect');
+    }
+}
+
+function checkProportion(taskId, correctEquality, isTrue, mIndex, tIndex) {
+    const input = document.getElementById(`${taskId}-eq`); const feedback = document.getElementById(`${taskId}-feedback`);
+    const radio = document.querySelector(`input[name="${taskId}-prop"]:checked`);
+    const userEq = input.value.replace(/\s+/g, '').toLowerCase().replace('.', ',');
+    const targetEq = correctEquality.replace(/\s+/g, '').toLowerCase().replace('.', ',');
+    const eqCorrect = userEq.includes(targetEq) || userEq === targetEq;
+    let radioCorrect = false; if (radio) { if (isTrue && radio.value === 'yes') radioCorrect = true; if (!isTrue && radio.value === 'no') radioCorrect = true; }
+    if (eqCorrect && radioCorrect) { 
+        feedback.textContent = "✅ Верно! Молодец!"; 
+        feedback.className = "feedback success"; 
+        input.style.borderColor = "var(--c-green)"; 
+        logResult(mIndex, tIndex, 'correct');
+    }
+    else { 
+        let err = " Ошибка."; 
+        if (!eqCorrect) err += " Проверь равенство."; 
+        if (!radioCorrect) err += " Проверь выбор (Да/Нет)."; 
+        feedback.textContent = err; 
+        feedback.className = "feedback error"; 
+        input.style.borderColor = "var(--c-red)"; 
+        logResult(mIndex, tIndex, 'incorrect');
+    }
+}
+function checkInput(id, correctAnswer, mIndex, tIndex) {
+    const input = document.getElementById(`${id}-input`); const feedback = document.getElementById(`${id}-feedback`);
+    const userVal = input.value.trim().toLowerCase(); const correctVals = correctAnswer.split(',').map(s => s.trim().toLowerCase());
+    if (correctVals.includes(userVal)) { 
+        feedback.textContent = "✅ Верно! Молодец!"; 
+        feedback.className = "feedback success"; 
+        input.style.borderColor = "var(--c-green)"; 
+        logResult(mIndex, tIndex, 'correct');
+    }
+    else { 
+        feedback.textContent = "❌ Попробуй ещё раз."; 
+        feedback.className = "feedback error"; 
+        input.style.borderColor = "var(--c-red)"; 
+        logResult(mIndex, tIndex, 'incorrect');
+    }
+}
+function checkMultiInput(taskId, correctAnswers, mIndex, tIndex) {
+    const feedback = document.getElementById(`${taskId}-feedback`); let allCorrect = true;
+    correctAnswers.forEach((ans, i) => {
+        const input = document.getElementById(`${taskId}-input-${i}`); const userVal = input.value.trim().toLowerCase();
+        const correctVals = ans.split(',').map(s => s.trim().toLowerCase());
+        if (!correctVals.includes(userVal)) { allCorrect = false; input.style.borderColor = "var(--c-red)"; } else { input.style.borderColor = "var(--c-green)"; }
+    });
+    if (allCorrect) { 
+        feedback.textContent = "✅ Все ответы верны! Молодец!"; 
+        feedback.className = "feedback success"; 
+        logResult(mIndex, tIndex, 'correct');
+    }
+    else { 
+        feedback.textContent = "❌ Есть ошибки. Проверь ответы."; 
+        feedback.className = "feedback error"; 
+        logResult(mIndex, tIndex, 'incorrect');
+    }
+}
+function checkChoice(id, isCorrect, btn, mIndex, tIndex) {
+    const feedback = document.getElementById(`${id}-feedback`); const parent = document.getElementById(`${id}-options`);
+    Array.from(parent.children).forEach(b => b.disabled = true);
+    if (isCorrect) { 
+        btn.style.background = "var(--c-green)"; btn.style.color = "white"; btn.style.borderColor = "var(--c-green)"; 
+        feedback.textContent = "✅ Верный выбор!"; feedback.className = "feedback success"; 
+        logResult(mIndex, tIndex, 'correct');
+    }
+    else { 
+        btn.style.background = "var(--c-red)"; btn.style.color = "white"; btn.style.borderColor = "var(--c-red)"; 
+        feedback.textContent = "❌ Не совсем так."; feedback.className = "feedback error"; 
+        logResult(mIndex, tIndex, 'incorrect');
+    }
+}
+function allowDrop(ev) { ev.preventDefault(); ev.target.closest('.dd-zone').classList.add('drag-over'); }
+document.addEventListener('dragleave', function(e) { if(e.target.classList.contains('dd-zone')) e.target.classList.remove('drag-over'); });
+function drag(ev) { ev.dataTransfer.setData("text", ev.target.dataset.val); }
+function drop(ev, taskId, zoneId) {
+    ev.preventDefault(); ev.target.closest('.dd-zone').classList.remove('drag-over');
+    const data = ev.dataTransfer.getData("text");
+    const draggedEl = document.querySelector(`#${taskId}-source .draggable[data-val="${data}"]`);
+    if (draggedEl) {
+        const clone = draggedEl.cloneNode(true);
+        clone.draggable = false;
+        clone.style.cursor = 'default';
+        clone.style.margin = '3px';
+        ev.target.closest('.dd-zone').appendChild(clone);
+        draggedEl.style.display = 'none';
+    }
+}
+
+// === ИСПРАВЛЕННАЯ ФУНКЦИЯ ===
+function checkDragDrop(taskId, mIndex, tIndex) { 
+    const feedback = document.getElementById(`${taskId}-feedback`);
+    const area = document.querySelector(`#${taskId}-source`).closest('.dd-area');
+    const zone = area.querySelector('.dd-zone');
+    const source = document.getElementById(`${taskId}-source`);
+    
+    const droppedItems = zone.querySelectorAll('.draggable');
+    
+    // Проверяем, перетащены ли вообще элементы
+    if (droppedItems.length === 0) {
+        feedback.textContent = "❌ Перетащи числа в поле!";
+        feedback.className = "feedback error";
+        logResult(mIndex, tIndex, 'incorrect');
+        return;
+    }
+    
+    // Собираем значения в порядке их расположения в зоне
+    const userOrder = Array.from(droppedItems).map(el => {
+        let val = el.dataset.val;
+        // Заменяем возможные разные типы дефисов/минусов на стандартный
+        return parseFloat(val.replace('–', '-').replace('−', '-'));
+    });
+    
+    // Вычисляем модули
+    const userMods = userOrder.map(n => Math.abs(n));
+    
+    // Проверяем, отсортированы ли модули по возрастанию
+    const isSorted = userMods.every((val, i, arr) => i === 0 || arr[i-1] <= val);
+    
+    // Проверяем, все ли числа перетащены из источника
+    const allMoved = Array.from(source.querySelectorAll('.draggable')).every(el => el.style.display === 'none');
+    
+    if (isSorted && allMoved) { 
+        feedback.textContent = "✅ Верно! Молодец!"; 
+        feedback.className = "feedback success"; 
+        logResult(mIndex, tIndex, 'correct');
+    } else { 
+        feedback.textContent = isSorted ? "❌ Не все числа перетащены!" : " Порядок неверный. Сверь модули!";
+        feedback.className = "feedback error"; 
+        logResult(mIndex, tIndex, 'incorrect');
+    }
+}
+
+function selectMatch(taskId, itemId, el) {
+    if (el.classList.contains('matched')) return;
+    const parentCol = el.closest('.match-col');
+    const isFirstCol = parentCol === document.querySelector(`#card-${taskId} .match-col:first-child`);
+    if (isFirstCol) { if (selectedLeft && selectedLeft.el !== el) selectedLeft.el.classList.remove('selected'); selectedLeft = { id: itemId, el: el }; el.classList.add('selected'); }
+    else { if (selectedRight && selectedRight.el !== el) selectedRight.el.classList.remove('selected'); selectedRight = { id: itemId, el: el }; el.classList.add('selected'); }
+    if (selectedLeft && selectedRight) checkMatch(taskId);
+}
+function checkMatch(taskId) {
+    if (selectedLeft.id === selectedRight.id) {
+        selectedLeft.el.classList.add('matched');
+        selectedRight.el.classList.add('matched');
+        selectedLeft.el.classList.remove('selected');
+        selectedRight.el.classList.remove('selected');
+        
+        const card = document.getElementById(`card-${taskId}`);
+        const allItems = card.querySelectorAll('.match-item');
+        const matchedItems = card.querySelectorAll('.match-item.matched');
+        
+        if (allItems.length === matchedItems.length) { 
+            const feedback = document.getElementById(`${taskId}-feedback`); 
+            feedback.textContent = " Все пары найдены!"; 
+            feedback.className = "feedback success"; 
+            // Находим индексы модуля и задания из ID
+            const parts = taskId.split('-');
+            const mIdx = parseInt(parts[1]);
+            const tIdx = parseInt(parts[2]);
+            logResult(mIdx, tIdx, 'correct');
+        }
+    } else {
+        setTimeout(() => {
+            selectedLeft.el.classList.remove('selected');
+            selectedRight.el.classList.remove('selected');
+            selectedLeft = null;
+            selectedRight = null;
+        }, 500);
+    }
+    selectedLeft = null; selectedRight = null;
+}
+function rollDice() {
+    if (isRolling || diceRolls.length >= 5) return; isRolling = true; const dice = document.getElementById('dice'); dice.classList.add('rolling');
+    setTimeout(() => {
+        const result = Math.floor(Math.random() * 6) + 1; diceRolls.push(result);
+        dice.classList.remove('rolling');
+        updateDiceDisplay(result);
+        updateDiceResults();
+        updateRollCounter();
+        isRolling = false;
+        if (diceRolls.length === 5) { document.getElementById('dice-button').disabled = true; showDiceAverage(); }
+    }, 600);
+}
+function updateDiceDisplay(value) {
+    const dots = document.querySelectorAll('.dice-dot'); dots.forEach(dot => dot.classList.remove('visible'));
+    const patterns = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    patterns[value].forEach(index => dots[index].classList.add('visible'));
+}
+function updateDiceResults() { const container = document.getElementById('dice-results'); container.innerHTML = ''; diceRolls.forEach((roll, i) => { const el = document.createElement('div'); el.className = 'dice-result'; el.textContent = `${roll}`; container.appendChild(el); }); }
+function updateRollCounter() { document.getElementById('roll-counter').textContent = `Бросков: ${diceRolls.length}/5`; }
+function showDiceAverage() {
+    const sum = diceRolls.reduce((a, b) => a + b, 0); const correctAverage = sum / 5; const container = document.getElementById('dice-average');
+    container.innerHTML = `<div style="margin-top: 15px; padding: 15px; background: white; border-radius: 10px; border: 2px dashed var(--c-blue);"><p style="margin-bottom: 10px;"><strong>Посчитай среднее:</strong></p><p style="margin-bottom: 10px;">Сумма: ${sum} | Бросков: 5</p><input type="text" id="dice-average-input" placeholder="Введи среднее" style="width: 100%; margin-bottom: 10px;"><button class="action-btn" onclick="checkDiceAverage(${correctAverage})">Проверить</button><div id="dice-feedback" class="feedback"></div></div>`;
+    container.style.display = 'block';
+}
+function checkDiceAverage(correctAnswer) {
+    const input = document.getElementById('dice-average-input'); const feedback = document.getElementById('dice-feedback');
+    const userVal = parseFloat(input.value.trim().replace(',', '.'));
+    if (isNaN(userVal)) { feedback.textContent = "❌ Введи число!"; feedback.className = "feedback error"; return; }
+    if (Math.abs(userVal - correctAnswer) < 0.01) { 
+        feedback.textContent = `✅ Верно! Среднее = ${correctAnswer.toFixed(2)}.`; 
+        feedback.className = "feedback success"; 
+    }
+    else { feedback.textContent = ` Неверно. Ответ: ${correctAnswer.toFixed(2)}.`; feedback.className = "feedback error"; }
+}
+function resetDice() { diceRolls = []; document.getElementById('dice-button').disabled = false; document.getElementById('dice-results').innerHTML = ''; document.getElementById('dice-average').style.display = 'none'; updateRollCounter(); updateDiceDisplay(1); }
+function getTaskTypeName(type) { const names = { 'input': '️ Ввод', 'multi-input': ' Несколько', 'choice': ' Выбор', 'choice-grid': '🔘 Сетка', 'dragdrop': '🖱️ Перетаскивание', 'matching': ' Пары', 'dice': '🎲 Кубик', 'proportion-task': '⚖️ Равенство' }; return names[type] || type; }
+function changeModule(direction) { const newIndex = currentModuleIndex + direction; if (newIndex >= 0 && newIndex < courseData.length) showModule(newIndex); }
+</script>
+</body>
+</html>
